@@ -44,8 +44,9 @@ import { Head, Link } from '@inertiajs/vue3';
 
 <style scoped>
 .landing-shell {
+    isolation: isolate;
     background:
-        radial-gradient(ellipse at 50% 44%, rgba(227, 198, 140, .18), transparent 42%),
+        radial-gradient(ellipse at 50% 44%, rgba(227, 198, 140, .07), transparent 42%),
         #F5F6FA;
 }
 
@@ -53,23 +54,25 @@ import { Head, Link } from '@inertiajs/vue3';
     position: absolute;
     width: min(76vw, 58rem);
     aspect-ratio: 1;
-    border: 1px solid rgba(29, 63, 158, .055);
+    border: 1px solid rgba(29, 63, 158, .2);
     border-radius: 50%;
     pointer-events: none;
+    opacity: 0;
+    animation: sound-wave 12s ease-out infinite;
 }
 
 .landing-orbit-one {
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -54%);
+    animation-delay: 0s;
 }
 
 .landing-orbit-two {
     width: min(62vw, 47rem);
     top: 50%;
     left: 50%;
-    border-color: rgba(184, 137, 58, .08);
-    transform: translate(-50%, -54%);
+    border-color: rgba(184, 137, 58, .3);
+    animation-delay: -6s;
 }
 
 .brand-lockup {
@@ -133,7 +136,19 @@ footer,
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes sound-wave {
+    0% { opacity: 0; transform: translate(-50%, -54%) scale(.82); }
+    18% { opacity: .82; }
+    72% { opacity: .38; }
+    100% { opacity: 0; transform: translate(-50%, -54%) scale(1.12); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .brand-lockup { animation: none; }
+    .landing-orbit {
+        animation: none;
+        opacity: .25;
+        transform: translate(-50%, -54%);
+    }
 }
 </style>
