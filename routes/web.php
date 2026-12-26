@@ -4,9 +4,9 @@ use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminMemberController;
 use App\Http\Controllers\Admin\AdminRosterController;
 use App\Http\Controllers\Admin\AdminSongController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\DeleteAccountController;
-use App\Models\Song;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -32,15 +32,7 @@ Route::post('/delete-account', [DeleteAccountController::class, 'request'])->nam
 
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/dashboard', function () {
-        $stats = [
-            'total_songs' => Song::count(),
-            'today_songs' => Song::whereDate('created_at', today())->count(),
-            'api_status' => 'active',
-        ];
-
-        return Inertia::render('Dashboard', compact('stats'));
-    })->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
