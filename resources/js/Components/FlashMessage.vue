@@ -1,63 +1,29 @@
 <script setup>
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 const show = ref(false);
 const message = ref('');
 const type = ref('success');
-const lastMessage = ref('');
+let timer;
 
-const showNotification = () => {
-    const flash = page.props.flash;
-    let currentMessage = '';
+// Cada respuesta de Inertia trae un objeto flash nuevo, así que el mismo texto repetido también se muestra
+watch(() => page.props.flash, (flash) => {
+    const found = ['success', 'error', 'warning', 'info'].find(t => flash?.[t]);
+    if (!found) return;
 
-    if(flash.success){
-       currentMessage = flash.success;
-        type.value = 'success';
-    } else if (flash.error){
-        currentMessage = flash.error;
-        type.value = 'error';;
-    } else if (flash.info){
-        currentMessage = flash.info;
-        type.value = 'info';
-    }
-
-    if(currentMessage && currentMessage !== lastMessage.value){
-        message.value = currentMessage;
-        lastMessage.value = currentMessage;
-        show.value = true;
-        autoHide();
-    }
-};
-
-
-
-const autoHide = () => {
-    setTimeout(() => {
-        show.value = false;
-    }, 5000);
-};
+    type.value = found;
+    message.value = flash[found];
+    show.value = true;
+    clearTimeout(timer);
+    timer = setTimeout(() => (show.value = false), 5000);
+}, { immediate: true });
 
 const close = () => {
     show.value = false;
+    clearTimeout(timer);
 };
-
-// Detectar cambios en flash message - optimizado para evitar disparos innecesarios
-watch(
-    () => [page.props.flash?.success, page.props.flash?.error, page.props.flash?.info],
-    () => {
-        showNotification();
-    },
-    { immediate: false }
-);
-
-
-// Mostrar al montar si hay mensaje
-onMounted(() => {
-    showNotification();
-});
-
 </script>
 
 <template>

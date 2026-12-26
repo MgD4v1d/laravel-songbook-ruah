@@ -1,6 +1,6 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, router, useForm, usePage } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { useConfirm } from '@/Composables/useConfirm';
 
@@ -9,9 +9,6 @@ const { confirm } = useConfirm();
 const props = defineProps({
     members: Array,
 });
-
-const page = usePage();
-const flashSuccess = computed(() => page.props.flash?.success);
 
 const activeCount = computed(() => props.members.filter((m) => m.active).length);
 
@@ -58,11 +55,6 @@ const deleteMember = async (member) => {
 
         <div class="py-12">
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
-                <div v-if="flashSuccess" class="alert alert-success">
-                    <i class="ri-checkbox-circle-line text-xl"></i>
-                    <span>{{ flashSuccess }}</span>
-                </div>
-
                 <!-- Agregar -->
                 <div class="card bg-base-100 shadow-xl">
                     <form class="card-body" @submit.prevent="addMember">

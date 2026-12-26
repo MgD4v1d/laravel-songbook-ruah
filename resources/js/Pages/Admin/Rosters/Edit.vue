@@ -1,6 +1,6 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import { useConfirm } from '@/Composables/useConfirm';
 
@@ -11,9 +11,6 @@ const props = defineProps({
     choir: String,
     sourceUrl: String,
 });
-
-const page = usePage();
-const flashSuccess = computed(() => page.props.flash?.success);
 
 const STORAGE_KEY = 'rosters.onlyOurs';
 
@@ -131,11 +128,6 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
 
         <div class="py-8">
             <div class="max-w-[1600px] mx-auto sm:px-6 lg:px-8 space-y-4">
-                <div v-if="flashSuccess" class="alert alert-success">
-                    <i class="ri-checkbox-circle-line text-xl"></i>
-                    <span>{{ flashSuccess }}</span>
-                </div>
-
                 <div v-if="form.isDirty" class="alert alert-warning">
                     <i class="ri-error-warning-line text-xl"></i>
                     <span>Tienes cambios sin guardar.</span>
