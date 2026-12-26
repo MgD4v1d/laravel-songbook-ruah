@@ -19,55 +19,43 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Eliminar Cuenta - Tehila" />
-    <div class="bg-gray-50 text-black/50 dark:bg-black dark:text-white/50 min-h-screen relative">
-        <div
-            id="background"
-            class="absolute inset-0 bg-repeat"
-            style="background-image: url('https://tehila.com.mx/images/endless-constellation.svg');"
-        ></div>
+    <Head title="Eliminar Cuenta - Tehila">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    </Head>
+    <div class="delete-shell min-h-screen relative text-[#5B6478]">
 
-        <div class="relative flex min-h-screen flex-col items-center selection:bg-[#debb75] selection:text-white">
-            <div class="relative w-full max-w-5xl px-4 py-12">
-                <!-- Header con Logo -->
-                <header class="flex justify-center mb-8">
-                    <Link href="/">
-                        <svg
-                            class="h-16 text-white lg:text-[#debb75]"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 1920 1080"
-                        >
-                            <path d="M69.08,471.08H7.38l183.76-201.2v99.93h101.27v101.27h-101.27v87.86c0,36.89,27.5,50.3,55.67,50.3,17.44,0,34.2-5.37,45.61-12.74v107.31c-26.83,13.41-54.32,19.45-80.48,19.45-78.47,0-142.85-56.34-142.85-147.55v-104.62Z"/>
-                            <path d="M684.75,584.42h-237.42c15.43,36.89,50.97,40.24,75.79,40.24s46.28-8.05,63.04-24.14l83.16,58.35c-34.2,43.59-87.19,64.38-148.89,64.38-119.38,0-193.82-79.81-193.82-182.42s76.46-181.08,184.43-181.08,178.4,77.8,178.4,181.75c0,14.75-1.34,28.84-4.69,42.92ZM577.44,505.28c-10.73-36.22-37.56-48.96-65.05-48.96s-56.34,14.75-67.74,48.96h132.79Z"/>
-                            <path d="M1100.56,499.92v213.27h-123.4v-185.78c0-38.9-20.12-57.68-53.65-57.68-40.91,0-58.35,30.18-58.35,67.74v175.72h-123.4V241.04h123.4v157.61c20.79-23.47,54.32-38.9,100.6-38.9,88.53,0,134.8,57.01,134.8,140.17Z"/>
-                            <path fill="currentColor" d="M1148.85,259.82c0-46.28,38.23-79.14,79.14-79.14,42.92,0,79.81,36.22,79.81,79.14s-36.22,79.14-79.81,79.14-79.14-33.53-79.14-79.14ZM1166.96,713.19v-343.38h54.32v343.38h-54.32ZM1276.27,259.82c0-26.16-22.13-48.96-48.29-48.96s-47.62,22.13-47.62,48.96,20.79,48.96,47.62,48.96,48.29-22.8,48.29-48.96ZM1193.78,259.82c0-20.12,15.43-36.89,34.2-36.89s34.88,17.44,34.88,36.89-16.77,36.89-34.88,36.89c-19.45,0-34.2-16.1-34.2-36.89ZM1236.03,713.19v-343.38h54.32v343.38h-54.32Z"/>
-                            <path fill="currentColor" d="M1360.11,713.19V241.04h54.32v472.15h-54.32ZM1429.18,713.19V241.04h54.32v472.15h-54.32Z"/>
-                            <path fill="currentColor" d="M1800.73,396.63l50.3-18.78v335.34h-51.64v-25.49c-26.83,25.49-63.71,35.54-93.22,35.54-101.94,0-169.68-84.5-169.68-179.07,0-99.93,70.42-184.43,173.03-184.43,27.5,0,64.38,9.39,91.21,36.89ZM1799.39,644.11v-15.42c-22.13,18.78-45.61,32.19-83.16,32.19-65.73,0-112-50.3-112-122.06,0-67.74,45.61-117.37,108.65-117.37,35.54,0,63.71,10.73,86.52,32.86v-16.1c-23.47-20.12-51.64-30.18-86.52-30.18-71.76,0-123.4,55-123.4,130.78,0,79.81,52.31,135.48,126.76,135.48,31.52,0,54.99-8.72,80.48-28.17l2.68-2.01ZM1802.74,541.5c0-40.24-31.52-71.09-72.43-71.09s-73.1,30.85-73.1,71.09,31.52,71.09,73.1,71.09,72.43-30.85,72.43-71.09ZM1865.79,372.49l50.97-19.45v360.15h-50.97v-340.7Z"/>
-                        </svg>
+        <div class="relative flex min-h-screen flex-col items-center selection:bg-[#E3C68C] selection:text-[#0F1D45]">
+            <div class="relative w-full max-w-6xl px-4 py-12 md:px-8 md:py-16">
+                <header class="mb-6 flex justify-center">
+                    <Link href="/" class="inline-flex items-center gap-3 rounded-full px-4 py-2 transition hover:bg-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D3F9E]">
+                        <img src="/images/tehila-logo.svg" alt="" class="h-11 w-11 rounded-xl bg-[#0F1D45] p-1" />
+                        <span class="legal-brand">Tehila</span>
                     </Link>
                 </header>
 
                 <!-- Contenido Principal -->
-                <main class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 md:p-12">
-                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                <main class="legal-card rounded-3xl border border-[#E4E7EF] bg-white p-6 shadow-[0_24px_80px_rgba(15,29,69,0.08)] sm:p-12 md:p-16">
+                    <h1 class="legal-title mb-2">
                         Solicitud de Eliminación de Cuenta
                     </h1>
 
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">
+                    <p class="mb-8 text-sm text-[#5B6478]">
                         Tehila &mdash; Gestión de cuenta y datos personales
                     </p>
 
-                    <div class="prose prose-lg max-w-none text-gray-700 dark:text-gray-300">
+                    <div class="legal-prose max-w-none">
 
                         <!-- Mensaje de éxito -->
-                        <div v-if="submitted" class="mb-8 p-6 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-700 rounded-xl">
+                        <div v-if="submitted" class="mb-8 p-6 bg-[#E9F3EC] border border-[#C7DDCC] rounded-2xl">
                             <div class="flex items-center gap-3 mb-2">
-                                <svg class="w-6 h-6 text-green-600 dark:text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-6 h-6 text-[#36704A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
-                                <h3 class="text-lg font-semibold text-green-800 dark:text-green-300 m-0">Solicitud recibida</h3>
+                                <h3 class="text-lg font-semibold text-[#245236] m-0">Solicitud recibida</h3>
                             </div>
-                            <p class="text-green-700 dark:text-green-400 m-0">
+                            <p class="text-[#36704A] m-0">
                                 Hemos recibido tu solicitud de eliminación de cuenta. Tu cuenta y datos asociados serán eliminados
                                 en un plazo máximo de <strong>30 días hábiles</strong>. Recibirás una confirmación por correo electrónico
                                 cuando el proceso haya sido completado.
@@ -76,9 +64,9 @@ const submit = () => {
 
                         <!-- Sección informativa -->
                         <section class="mb-8">
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Acerca de la eliminación de cuenta</h2>
+                            <h2 class="text-xl font-semibold text-[#0F1D45] mb-4">Acerca de la eliminación de cuenta</h2>
                             <p>
-                                En <strong class="text-[#debb75]">Tehila</strong>, respetamos tu derecho a controlar tus datos personales.
+                                En <strong class="text-[#1D3F9E]">Tehila</strong>, respetamos tu derecho a controlar tus datos personales.
                                 Si deseas eliminar tu cuenta, puedes hacerlo mediante el formulario que se encuentra más abajo.
                                 Una vez procesada tu solicitud, la eliminación es permanente e irreversible.
                             </p>
@@ -86,7 +74,7 @@ const submit = () => {
 
                         <!-- Datos que se eliminan -->
                         <section class="mb-8">
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Datos que se eliminan</h2>
+                            <h2 class="text-xl font-semibold text-[#0F1D45] mb-4">Datos que se eliminan</h2>
                             <p class="mb-4">Al procesar tu solicitud, se eliminarán de forma permanente los siguientes datos:</p>
                             <ul class="list-disc pl-6">
                                 <li><strong>Nombre y correo electrónico</strong> asociados a tu cuenta.</li>
@@ -99,17 +87,17 @@ const submit = () => {
 
                         <!-- Plazo de eliminación -->
                         <section class="mb-8">
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Plazo de eliminación</h2>
+                            <h2 class="text-xl font-semibold text-[#0F1D45] mb-4">Plazo de eliminación</h2>
                             <p>
                                 Tu cuenta y todos los datos asociados serán eliminados en un plazo máximo de
-                                <strong class="text-[#debb75]">30 días hábiles</strong> a partir de la recepción de tu solicitud.
+                                <strong class="text-[#1D3F9E]">30 días hábiles</strong> a partir de la recepción de tu solicitud.
                                 Recibirás una confirmación por correo electrónico una vez que el proceso haya sido completado.
                             </p>
                         </section>
 
                         <!-- Datos que se conservan -->
                         <section class="mb-8">
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Datos que se conservan</h2>
+                            <h2 class="text-xl font-semibold text-[#0F1D45] mb-4">Datos que se conservan</h2>
                             <p>
                                 La eliminación de tu cuenta es <strong>completa</strong>. No conservamos ningún dato personal
                                 después de procesar tu solicitud, salvo en los siguientes casos excepcionales:
@@ -118,22 +106,22 @@ const submit = () => {
                                 <li>Información requerida por <strong>obligaciones legales o fiscales</strong> vigentes.</li>
                                 <li>Registros necesarios para la <strong>prevención de fraude o seguridad</strong> de la plataforma (anonimizados).</li>
                             </ul>
-                            <p class="mt-4 text-sm text-gray-500 dark:text-gray-400 p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                            <p class="mt-4 text-sm text-[#5B6478] p-3 bg-[#F5F6FA] border border-[#E4E7EF] rounded-lg">
                                 <strong>Nota:</strong> Si no aplica ninguna excepción legal, la eliminación de tus datos será total y permanente.
                             </p>
                         </section>
 
                         <!-- Formulario -->
-                        <section class="mb-8 p-6 bg-[#debb75]/10 dark:bg-[#debb75]/20 rounded-xl border border-[#debb75]/30">
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Solicitar eliminación de cuenta</h2>
+                        <section v-if="!submitted" class="mb-8 p-6 bg-[#F5F6FA] rounded-2xl border border-[#E4E7EF]">
+                            <h2 class="text-xl font-semibold text-[#0F1D45] mb-4">Solicitar eliminación de cuenta</h2>
                             <p class="mb-6">
-                                Ingresa el correo electrónico asociado a tu cuenta de <strong class="text-[#debb75]">Tehila</strong>
+                                Ingresa el correo electrónico asociado a tu cuenta de <strong class="text-[#1D3F9E]">Tehila</strong>
                                 para enviar tu solicitud de eliminación.
                             </p>
 
-                            <form @submit.prevent="submit" v-if="!submitted">
+                            <form @submit.prevent="submit">
                                 <div class="mb-4">
-                                    <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    <label for="email" class="block text-sm font-medium text-[#5B6478] mb-2">
                                         Correo electrónico de tu cuenta
                                     </label>
                                     <input
@@ -142,9 +130,9 @@ const submit = () => {
                                         v-model="form.email"
                                         required
                                         placeholder="tu@correo.com"
-                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#debb75] focus:border-[#debb75] outline-none transition"
+                                        class="w-full rounded-xl border border-[#D5DAE7] bg-white px-4 py-3 text-[#0E1630] placeholder:text-[#929BAD] outline-none transition focus:border-[#1D3F9E] focus:ring-2 focus:ring-[#1D3F9E]/20"
                                     />
-                                    <p v-if="form.errors.email" class="mt-2 text-sm text-red-600 dark:text-red-400">
+                                    <p v-if="form.errors.email" class="mt-2 text-sm text-[#B42335]">
                                         {{ form.errors.email }}
                                     </p>
                                 </div>
@@ -152,7 +140,7 @@ const submit = () => {
                                 <button
                                     type="submit"
                                     :disabled="form.processing"
-                                    class="w-full sm:w-auto px-8 py-3 bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                                    class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0F1D45] px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-[#1D3F9E] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                 >
                                     <svg v-if="form.processing" class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -162,24 +150,19 @@ const submit = () => {
                                 </button>
                             </form>
 
-                            <div v-else class="text-center py-4">
-                                <p class="text-green-700 dark:text-green-400 font-medium">
-                                    Tu solicitud ha sido enviada correctamente.
-                                </p>
-                            </div>
                         </section>
 
                         <!-- Contacto de soporte -->
                         <section class="mb-4">
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Contacto de soporte</h2>
+                            <h2 class="text-xl font-semibold text-[#0F1D45] mb-4">Contacto de soporte</h2>
                             <p class="mb-4">
                                 Si tienes preguntas sobre el proceso de eliminación o necesitas dar seguimiento a tu solicitud,
                                 puedes contactarnos a través de:
                             </p>
-                            <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                            <div class="p-4 bg-[#F5F6FA] border border-[#E4E7EF] rounded-lg">
                                 <ul class="list-none space-y-2">
-                                    <li><strong>Correo electrónico:</strong> <a href="mailto:support@tehila.com.mx" class="text-[#debb75] hover:underline">support@tehila.com.mx</a></li>
-                                    <li><strong>Sitio web:</strong> <a href="https://tehila.com.mx" target="_blank" class="text-[#debb75] hover:underline">tehila.com.mx</a></li>
+                                    <li><strong>Correo electrónico:</strong> <a href="mailto:support@tehila.com.mx" class="text-[#1D3F9E] hover:underline">support@tehila.com.mx</a></li>
+                                    <li><strong>Sitio web:</strong> <a href="https://tehila.com.mx" target="_blank" class="text-[#1D3F9E] hover:underline">tehila.com.mx</a></li>
                                 </ul>
                             </div>
                         </section>
@@ -187,7 +170,12 @@ const submit = () => {
                 </main>
 
                 <!-- Footer -->
-                <footer class="text-center text-sm text-black dark:text-white/70 mt-8">
+                <footer class="legal-footer mt-8 text-center text-sm text-[#5B6478]">
+                    <nav class="mb-2 flex flex-wrap justify-center gap-x-5 gap-y-2" aria-label="Enlaces legales">
+                        <Link :href="route('aviso-de-privacidad')" class="legal-footer-link hover:underline">Aviso de Privacidad</Link>
+                        <Link :href="route('terminos-y-condiciones')" class="legal-footer-link hover:underline">Términos y Condiciones</Link>
+                        <Link :href="route('delete-account')" class="legal-footer-link hover:underline">Eliminar cuenta</Link>
+                    </nav>
                     Copyright &copy; {{ new Date().getFullYear() }} Tehila. Todos los derechos reservados.
                 </footer>
             </div>
@@ -196,17 +184,95 @@ const submit = () => {
 </template>
 
 <style scoped>
-.prose ul {
+.delete-shell {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(227, 198, 140, .16), transparent 36%),
+        #F5F6FA;
+}
+
+.legal-brand {
+    color: #0F1D45;
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -.04em;
+}
+
+.legal-card,
+.legal-footer {
+    font-family: 'Manrope', Arial, sans-serif;
+}
+
+.legal-title {
+    color: #0F1D45;
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 4vw, 2.65rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+}
+
+.legal-prose {
+    color: #5B6478;
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.legal-prose > section:not(:last-child) {
+    border-bottom: 1px solid #E4E7EF;
+    padding-bottom: 1.5rem;
+}
+
+.legal-prose h2 {
+    color: #0F1D45;
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.legal-prose h3 {
+    color: #0F1D45;
+    font-family: 'Manrope', Arial, sans-serif;
+    font-weight: 700;
+}
+
+.legal-prose strong {
+    color: #0E1630;
+    font-weight: 700;
+}
+
+.legal-prose a,
+.legal-footer-link {
+    color: #1D3F9E;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.legal-prose a:hover,
+.legal-footer-link:hover {
+    color: #B8893A;
+}
+
+.legal-prose ul {
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
 }
 
-.prose li {
+.legal-prose li {
     margin-top: 0.25rem;
     margin-bottom: 0.25rem;
+    padding-left: .15rem;
 }
 
-.prose p {
+.legal-prose p {
     margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+    .legal-prose {
+        font-size: .94rem;
+    }
 }
 </style>
