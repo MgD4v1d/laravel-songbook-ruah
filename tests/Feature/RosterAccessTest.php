@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\DeviceToken;
 use App\Models\Member;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Kreait\Firebase\JWT\Action\VerifyIdToken;
@@ -79,5 +80,35 @@ class RosterAccessTest extends TestCase
         Member::create(['name' => 'Ana', 'email' => 'ana@coro.com', 'active' => true]);
 
         $this->getRoster('Ana@Coro.com')->assertOk()->assertJsonStructure(['choir', 'timezone', 'entries']);
+    }
+
+    public function test_miembro_registra_su_telefono_sin_duplicar(): void
+    {
+        $member = Member::create(['name' => 'Ana', 'email' => 'ana@coro.com', 'active' => true]);
+        $headers = ['X-API-KEY' => 'test-key', 'Authorization' => 'Bearer ana@coro.com'];
+
+        $this->postJson('/api/devices', ['token' => 'fcm-123'], $headers)->assertOk();
+        $this->postJson('/api/devices', ['token' => 'fcm-123'], $headers)->assertOk();
+
+        $this->assertSame(1, $member->deviceTokens()->count());
+    }
+
+    public function test_miembro_borra_su_telefono_al_cerrar_sesion(): void
+    {
+        $member = Member::create(['name' => 'Ana', 'email' => 'ana@coro.com', 'active' => true]);
+        $member->deviceTokens()->create(['token' => 'fcm-123']);
+
+        $this->deleteJson('/api/devices', ['token' => 'fcm-123'], ['X-API-KEY' => 'test-key', 'Authorization' => 'Bearer ana@coro.com'])
+            ->assertNoContent();
+
+        $this->assertSame(0, DeviceToken::count());
+    }
+
+    public function test_quien_no_es_miembro_no_puede_registrar_telefono(): void
+    {
+        $this->postJson('/api/devices', ['token' => 'fcm-123'], ['X-API-KEY' => 'test-key', 'Authorization' => 'Bearer extrano@gmail.com'])
+            ->assertForbidden();
+
+        $this->assertSame(0, DeviceToken::count());
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Roster;
+use App\Services\PushNotifier;
 use App\Services\RosterReader;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 use RuntimeException;
+
+use function Illuminate\Support\defer;
 
 class AdminRosterController extends Controller
 {
@@ -105,11 +108,18 @@ class AdminRosterController extends Controller
         return back()->with('success', 'Cambios guardados.');
     }
 
-    public function publish(Roster $roster)
+    public function publish(Roster $roster, PushNotifier $push)
     {
+        $alreadyPublished = $roster->status === 'published';
+
         $roster->status = 'published';
         $roster->published_at = now();
         $roster->save();
+
+        // Después de responder, para que el admin no espere a FCM; y no se repite con doble clic
+        if (! $alreadyPublished) {
+            defer(fn () => $push->rosterPublished($roster));
+        }
 
         return redirect()->route('admin.rosters.index')
             ->with('success', 'Rol publicado. Ya está disponible en la app.');

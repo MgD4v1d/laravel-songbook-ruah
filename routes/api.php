@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\RosterController;
 use App\Http\Controllers\Api\SongController;
 use App\Http\Controllers\Api\StatsController;
@@ -32,7 +33,11 @@ Route::middleware('api.key')->group(function () {
         Route::get('/{song}', [SongController::class, 'show']);
     });
 
-    Route::get('/roster', [RosterController::class, 'index'])->middleware('choir.member');
+    Route::middleware('choir.member')->group(function () {
+        Route::get('/roster', [RosterController::class, 'index']);
+        Route::post('/devices', [DeviceController::class, 'store']);
+        Route::delete('/devices', [DeviceController::class, 'destroy']);
+    });
 
 });
 

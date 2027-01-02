@@ -38,11 +38,13 @@ class EnsureChoirMember
             return response()->json(['code' => 'invalid_token', 'message' => 'Token sin email verificado.'], 401);
         }
 
-        $isMember = Member::where('email', $email)->where('active', true)->exists();
+        $member = Member::where('email', $email)->where('active', true)->first();
 
-        if (! $isMember) {
+        if (! $member) {
             return response()->json(['code' => 'not_member', 'message' => 'Tu cuenta no tiene acceso.'], 403);
         }
+
+        $request->attributes->set('member', $member);
 
         return $next($request);
     }
