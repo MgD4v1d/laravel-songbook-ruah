@@ -1,7 +1,7 @@
 <script setup>
-import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import { Head, Link, router } from "@inertiajs/vue3";
-import { useConfirm } from "@/Composables/useConfirm";
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { useConfirm } from '@/Composables/useConfirm';
 
 const { confirm } = useConfirm();
 
@@ -10,17 +10,29 @@ defineProps({
 });
 
 const goToEdit = (rosterId) => {
-    router.visit(route("admin.rosters.edit", rosterId));
+    router.visit(route('admin.rosters.edit', rosterId));
 };
 
 const publishRoster = async (id) => {
-    if (await confirm({ title: "¿Publicar este rol?", message: "Quedará visible en la app.", confirmText: "Publicar" })) {
-        router.post(route("admin.rosters.publish", id), {}, { preserveScroll: true });
+    if (
+        await confirm({
+            title: '¿Publicar este rol?',
+            message: 'Quedará visible en la app.',
+            confirmText: 'Publicar',
+        })
+    ) {
+        router.post(route('admin.rosters.publish', id), {}, { preserveScroll: true });
     }
 };
 
 const deleteRoster = async (id) => {
-    if (await confirm({ message: "Se eliminará este rol. También se quitará de la app.", confirmText: "Eliminar", danger: true })) {
+    if (
+        await confirm({
+            message: 'Se eliminará este rol. También se quitará de la app.',
+            confirmText: 'Eliminar',
+            danger: true,
+        })
+    ) {
         router.delete(`/admin/rosters/${id}`, {
             preserveScroll: true,
         });
@@ -28,9 +40,9 @@ const deleteRoster = async (id) => {
 };
 // "T00:00" fuerza hora local; sin eso, en Mérida (UTC-6) "2026-10-01" se vuelve 30 de septiembre
 const monthLabel = (m) => {
-    const label = new Date(m + "T00:00").toLocaleDateString("es-MX", {
-        month: "long",
-        year: "numeric",
+    const label = new Date(m + 'T00:00').toLocaleDateString('es-MX', {
+        month: 'long',
+        year: 'numeric',
     });
     return label.charAt(0).toUpperCase() + label.slice(1);
 };
@@ -45,16 +57,11 @@ const monthLabel = (m) => {
                 class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
             >
                 <div>
-                    <h2
-                        class="font-semibold text-2xl text-gray-800 leading-tight"
-                    >
+                    <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                         <i class="ri-calendar-event-line"></i> Rol de misas
                     </h2>
                 </div>
-                <Link
-                    :href="route('admin.rosters.create')"
-                    class="btn btn-primary gap-2"
-                >
+                <Link :href="route('admin.rosters.create')" class="btn btn-primary gap-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-5 w-5"
@@ -78,10 +85,7 @@ const monthLabel = (m) => {
                 <div class="card bg-base-100 shadow-xl">
                     <div class="card-body p-0">
                         <!-- Empty state -->
-                        <div
-                            v-if="rosters.length === 0"
-                            class="text-center py-12 px-4"
-                        >
+                        <div v-if="rosters.length === 0" class="text-center py-12 px-4">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 class="h-24 w-24 mx-auto text-gray-300 mb-4"
@@ -96,16 +100,11 @@ const monthLabel = (m) => {
                                     d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
                                 />
                             </svg>
-                            <h3
-                                class="text-xl font-semibold text-gray-700 mb-2"
-                            >
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">
                                 No se encontro un rol activo
                             </h3>
                             <p class="text-gray-500 mb-6">Sube tu primer rol del mes</p>
-                            <Link
-                                :href="route('admin.rosters.create')"
-                                class="btn btn-primary"
-                            >
+                            <Link :href="route('admin.rosters.create')" class="btn btn-primary">
                                 Subir primer Rol
                             </Link>
                         </div>
@@ -124,24 +123,16 @@ const monthLabel = (m) => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr
-                                        v-for="roster in rosters"
-                                        :key="roster.id"
-                                        class="hover"
-                                    >
+                                    <tr v-for="roster in rosters" :key="roster.id" class="hover">
                                         <!-- Month -->
                                         <td>
-                                            <div
-                                                class="flex items-center gap-3"
-                                            >
+                                            <div class="flex items-center gap-3">
                                                 <div class="avatar placeholder">
                                                     <div
                                                         class="!flex bg-primary text-primary-content rounded-full w-12 justify-center items-center"
                                                     >
                                                         <span class="text-xl">
-                                                            <i
-                                                                class="ri-calendar-line"
-                                                            ></i>
+                                                            <i class="ri-calendar-line"></i>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -151,7 +142,12 @@ const monthLabel = (m) => {
                                                     </div>
                                                     <div class="text-sm opacity-50">
                                                         <a
-                                                            :href="route('admin.rosters.source', roster.id)"
+                                                            :href="
+                                                                route(
+                                                                    'admin.rosters.source',
+                                                                    roster.id,
+                                                                )
+                                                            "
                                                             target="_blank"
                                                             class="link link-hover"
                                                         >
@@ -177,9 +173,11 @@ const monthLabel = (m) => {
 
                                         <!-- Misas del coro -->
                                         <td>
-                                            <span class="font-semibold">{{ roster.choir_count }}</span>
+                                            <span class="font-semibold">{{
+                                                roster.choir_count
+                                            }}</span>
                                             <span class="text-sm opacity-60">
-                                                {{ roster.choir_count === 1 ? "misa" : "misas" }}
+                                                {{ roster.choir_count === 1 ? 'misa' : 'misas' }}
                                             </span>
                                         </td>
 
@@ -198,22 +196,14 @@ const monthLabel = (m) => {
                                                     @click="goToEdit(roster.id)"
                                                     class="btn btn-warning btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-edit-2-line text-base"
-                                                    ></i>
+                                                    <i class="ri-edit-2-line text-base"></i>
                                                     Revisar
                                                 </button>
                                                 <button
-                                                    @click="
-                                                        deleteRoster(
-                                                            roster.id
-                                                        )
-                                                    "
+                                                    @click="deleteRoster(roster.id)"
                                                     class="btn btn-error btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-delete-bin-line text-base"
-                                                    ></i>
+                                                    <i class="ri-delete-bin-line text-base"></i>
                                                     Eliminar
                                                 </button>
                                             </div>

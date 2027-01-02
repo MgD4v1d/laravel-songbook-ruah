@@ -15,11 +15,11 @@ class RosterEntryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'   => $this->id,
+            'id' => $this->id,
             'date' => $this->date->toDateString(),
             'time' => substr($this->time, 0, 5),
             'choir' => $this->choir,
-            'celebration' => $this->celebration
+            'celebration' => $this->celebration,
         ];
     }
 }

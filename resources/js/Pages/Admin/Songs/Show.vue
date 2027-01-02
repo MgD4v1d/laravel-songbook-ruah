@@ -8,17 +8,19 @@
                     <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                         {{ song.title }}
                     </h2>
-                    <p class="text-lg text-gray-600 mt-1">
-                        🎤 {{ song.artist }}
-                    </p>
+                    <p class="text-lg text-gray-600 mt-1">🎤 {{ song.artist }}</p>
                 </div>
                 <div class="flex gap-2">
-                    <Link :href="route('admin.songs.edit', song.id)" 
-                          class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition">
+                    <Link
+                        :href="route('admin.songs.edit', song.id)"
+                        class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition"
+                    >
                         ✏️ Editar
                     </Link>
-                    <Link :href="route('admin.songs.index')" 
-                          class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                    <Link
+                        :href="route('admin.songs.index')"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition"
+                    >
                         ← Volver
                     </Link>
                 </div>
@@ -27,10 +29,11 @@
 
         <div class="py-12">
             <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
-                
                 <!-- Información Musical -->
-                <div v-if="song.key || song.tempo || song.rhythm" 
-                     class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div
+                    v-if="song.key || song.tempo || song.rhythm"
+                    class="bg-white overflow-hidden shadow-sm sm:rounded-lg"
+                >
                     <div class="p-6">
                         <h3 class="text-lg font-semibold text-gray-900 mb-4">
                             🎼 Información Musical
@@ -42,7 +45,9 @@
                             </div>
                             <div v-if="song.tempo" class="bg-green-50 p-4 rounded-lg">
                                 <p class="text-sm text-gray-600">Tempo</p>
-                                <p class="text-2xl font-bold text-green-600">{{ song.tempo }} BPM</p>
+                                <p class="text-2xl font-bold text-green-600">
+                                    {{ song.tempo }} BPM
+                                </p>
                             </div>
                             <div v-if="song.rhythm" class="bg-purple-50 p-4 rounded-lg">
                                 <p class="text-sm text-gray-600">Ritmo</p>
@@ -55,15 +60,20 @@
                 <!-- Video de YouTube -->
                 <div v-if="youtubeId" class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
-                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
-                            🎥 Video
-                        </h3>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">🎥 Video</h3>
                         <div class="aspect-video">
                             <iframe
                                 :src="`https://www.youtube.com/embed/${youtubeId}`"
                                 class="w-full h-full rounded-lg"
                                 frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allow="
+                                    accelerometer;
+                                    autoplay;
+                                    clipboard-write;
+                                    encrypted-media;
+                                    gyroscope;
+                                    picture-in-picture;
+                                "
                                 allowfullscreen
                             ></iframe>
                         </div>
@@ -73,37 +83,28 @@
                 <!-- Letras -->
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
-                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
-                            📝 Letras
-                        </h3>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">📝 Letras</h3>
 
-                        <div
-                            class="lyrics-content text-gray-800"
-                            v-html="renderedLyrics"
-                        ></div>
+                        <div class="lyrics-content text-gray-800" v-html="renderedLyrics"></div>
                     </div>
                 </div>
-
             </div>
         </div>
     </AuthenticatedLayout>
 </template>
 
-
 <script setup>
-
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
-
-const {song} = defineProps({
-    song: Object
+const { song } = defineProps({
+    song: Object,
 });
 
-
 // Escapear HTML
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Procesar una línea: detecta [Chord] y los posiciona arriba de la letra
 const processLine = (line) => {
@@ -154,7 +155,7 @@ const renderedLyrics = computed(() => {
     let fullText = '';
 
     if (song.lyrics_blocks && song.lyrics_blocks.length) {
-        fullText = song.lyrics_blocks.map(b => b.content || '').join('\n\n');
+        fullText = song.lyrics_blocks.map((b) => b.content || '').join('\n\n');
     } else {
         fullText = song.lyrics || '';
     }
@@ -165,14 +166,13 @@ const renderedLyrics = computed(() => {
 
 // Extraer ID de video de YouTube
 const getYouTubeId = (url) => {
-    if(!url) return null;
+    if (!url) return null;
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
     const match = url.match(regExp);
-    return (match && match[2].length === 11) ? match[2] : null;
-}
+    return match && match[2].length === 11 ? match[2] : null;
+};
 
 const youtubeId = computed(() => getYouTubeId(song.video_url));
-
 </script>
 
 <style scoped>

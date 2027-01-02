@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vite-plus';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 
@@ -17,4 +17,28 @@ export default defineConfig({
             },
         }),
     ],
+    lint: {
+        ignorePatterns: [
+            'node_modules/**',
+            'vendor/**',
+            'public/**',
+            'storage/**',
+            'bootstrap/cache/**',
+        ],
+    },
+    fmt: {
+        printWidth: 100,
+        tabWidth: 4,
+        singleQuote: true,
+        semi: true,
+        singleAttributePerLine: false,
+        htmlWhitespaceSensitivity: 'css',
+        ignorePatterns: [
+            'node_modules/**',
+            'vendor/**',
+            'public/**',
+            'storage/**',
+            'bootstrap/cache/**',
+        ],
+    },
 });

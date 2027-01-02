@@ -49,7 +49,7 @@ class AdminSongController extends Controller
                 'search' => $search,
                 'filter' => $filter,
                 'category' => $categoryId,
-                'season' => $season
+                'season' => $season,
             ],
         ]);
     }
@@ -93,7 +93,7 @@ class AdminSongController extends Controller
 
         $song = Song::create($validated);
 
-        if (!empty($categories)) {
+        if (! empty($categories)) {
             $song->categories()->attach($categories);
         }
 

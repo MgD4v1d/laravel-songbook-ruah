@@ -10,12 +10,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 
-
 class CategoryController extends Controller
 {
     public function index(): JsonResponse
     {
-        $categories = Cache::remember('categories:all', 3600, function(){
+        $categories = Cache::remember('categories:all', 3600, function () {
             return Category::ordered()
                 ->withCount('songs')
                 ->get();
@@ -26,11 +25,10 @@ class CategoryController extends Controller
         );
     }
 
-
-    //* Obtener una categoria especifica
-   public function show(string $slug): JsonResponse
+    // * Obtener una categoria especifica
+    public function show(string $slug): JsonResponse
     {
-        $category = Cache::remember("category:{$slug}", 3600, function() use ($slug) {
+        $category = Cache::remember("category:{$slug}", 3600, function () use ($slug) {
             return Category::bySlug($slug)
                 ->withCount('songs')
                 ->firstOrFail();
@@ -41,11 +39,9 @@ class CategoryController extends Controller
         );
     }
 
-
     /**
      * Última modificación
      */
-
     public function lastModified(Request $request)
     {
 
@@ -58,8 +54,8 @@ class CategoryController extends Controller
 
         if ($ifModifiedSince) {
             // Convertimos a timestamp para comparar peras con peras
-            $clientTimestamp = is_numeric($ifModifiedSince) 
-                ? (int)$ifModifiedSince 
+            $clientTimestamp = is_numeric($ifModifiedSince)
+                ? (int) $ifModifiedSince
                 : Carbon::parse($ifModifiedSince)->timestamp;
 
             if ($timestamp <= $clientTimestamp) {
@@ -68,16 +64,14 @@ class CategoryController extends Controller
         }
 
         return response()->json(['last_modified' => $timestamp])
-                        ->setLastModified($lastModifiedDate)
-                        ->header('Cache-Control', 'public, max-age=60');
+            ->setLastModified($lastModifiedDate)
+            ->header('Cache-Control', 'public, max-age=60');
     }
-
 
     /**
      * Categories Stats
      */
-
-     public function stats(): JsonResponse
+    public function stats(): JsonResponse
     {
         try {
             $stats = Cache::remember('categories:stats', 3600, function () {
@@ -88,7 +82,7 @@ class CategoryController extends Controller
                     'categories' => Category::withCount('songs')
                         ->ordered()
                         ->get()
-                        ->map(function($cat) {
+                        ->map(function ($cat) {
                             return [
                                 'name' => $cat->name,
                                 'slug' => $cat->slug,
@@ -110,7 +104,6 @@ class CategoryController extends Controller
         }
     }
 
-
     /**
      * Lista de categorías para admin (todos los campos)
      */
@@ -124,5 +117,4 @@ class CategoryController extends Controller
             'data' => $categories,
         ]);
     }
-    
 }

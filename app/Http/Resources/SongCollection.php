@@ -15,20 +15,19 @@ class SongCollection extends ResourceCollection
     public function toArray(Request $request): array
     {
         return [
-            'songs' => $this->collection
+            'songs' => $this->collection,
         ];
     }
 
     /**
-    * Get additional data that should be returned with thel resource array
-    */
-
+     * Get additional data that should be returned with thel resource array
+     */
     public function with(Request $request): array
     {
         return [
             'meta' => [
                 'total' => $this->collection->count(),
-                'timestamp' => now()->toISOString()
+                'timestamp' => now()->toISOString(),
             ],
         ];
     }

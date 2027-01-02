@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
-
-
 class Category extends Model
 {
     protected $fillable = [
@@ -31,9 +29,9 @@ class Category extends Model
     public function songs(): BelongsToMany
     {
         return $this->belongsToMany(Song::class)
-                    ->withPivot('order')
-                    ->withTimestamps()
-                    ->orderByPivot('order');
+            ->withPivot('order')
+            ->withTimestamps()
+            ->orderByPivot('order');
     }
 
     /**

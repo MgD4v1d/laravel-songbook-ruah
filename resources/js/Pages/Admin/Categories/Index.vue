@@ -1,10 +1,10 @@
 <script setup>
-import Pagination from "@/Components/Pagination.vue";
-import { useFilters } from "@/Composables/useFilters";
-import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import { Head, Link, router } from "@inertiajs/vue3";
-import { toRefs } from "vue";
-import { useConfirm } from "@/Composables/useConfirm";
+import Pagination from '@/Components/Pagination.vue';
+import { useFilters } from '@/Composables/useFilters';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { toRefs } from 'vue';
+import { useConfirm } from '@/Composables/useConfirm';
 
 const { confirm } = useConfirm();
 
@@ -13,30 +13,34 @@ const props = defineProps({
     filters: Object,
 });
 
+const {
+    filters,
+    apply: searchCategories,
+    reset: clearSearch,
+    isActive,
+} = useFilters('/admin/categories', props.filters, { search: '', filter: 'all' });
 
-
-const {filters, apply:searchCategories, reset:clearSearch, isActive} = useFilters(
-    "/admin/categories",
-    props.filters,
-    {search: "",  filter: "all"}
-);
-
-const {search, filter} = toRefs(filters)
-
+const { search, filter } = toRefs(filters);
 
 const deleteCategory = async (id, name) => {
-    if (await confirm({ message: `Se eliminará la categoría "${name}".`, confirmText: "Eliminar", danger: true })) {
-        router.delete(route("admin.categories.destroy", id), {
+    if (
+        await confirm({
+            message: `Se eliminará la categoría "${name}".`,
+            confirmText: 'Eliminar',
+            danger: true,
+        })
+    ) {
+        router.delete(route('admin.categories.destroy', id), {
             preserveScroll: true,
         });
     }
 };
 
 const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString("es-MX", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
+    return new Date(dateString).toLocaleDateString('es-MX', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
     });
 };
 </script>
@@ -50,21 +54,15 @@ const formatDate = (dateString) => {
                 class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
             >
                 <div>
-                    <h2
-                        class="font-semibold text-2xl text-gray-800 leading-tight"
-                    >
-                        <i class="ri-folder-music-line"></i> Gestionar
-                        Categorías
+                    <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
+                        <i class="ri-folder-music-line"></i> Gestionar Categorías
                     </h2>
                     <p class="text-sm text-gray-600 mt-1">
                         {{ categories.total }} categorías registradas
                     </p>
                 </div>
 
-                <Link
-                    :href="route('admin.categories.create')"
-                    class="btn btn-primary gap-2"
-                >
+                <Link :href="route('admin.categories.create')" class="btn btn-primary gap-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-5 w-5"
@@ -103,19 +101,14 @@ const formatDate = (dateString) => {
                                         class="btn btn-primary join-item gap-2"
                                     >
                                         <i class="ri-search-line"></i>
-                                        <span class="hidden sm:inline"
-                                            >Buscar</span
-                                        >
+                                        <span class="hidden sm:inline">Buscar</span>
                                     </button>
                                 </div>
                             </div>
 
                             <!-- Filtro (3 columnas en desktop)-->
                             <div class="lg:col-span-3">
-                                <select
-                                    class="select select-bordered w-full"
-                                    v-model="filter"
-                                >
+                                <select class="select select-bordered w-full" v-model="filter">
                                     <option value="all">Todas (Orden)</option>
                                     <option value="recent">Recientes</option>
                                 </select>
@@ -153,39 +146,26 @@ const formatDate = (dateString) => {
                     </svg>
                     <div>
                         <div class="font-bold">Búsqueda activa</div>
-                        <div class="text-xs">
-                            Mostrando resultados para "{{ search }}"
-                        </div>
+                        <div class="text-xs">Mostrando resultados para "{{ search }}"</div>
                     </div>
                 </div>
 
                 <!-- Tabla -->
                 <div class="card bg-base-100 shadow-xl">
                     <div class="card-body p-0">
-                        <div
-                            v-if="categories.data.length === 0"
-                            class="text-center py-12 px-4"
-                        >
-                            <i
-                                class="ri-folder-open-line text-6xl text-gray-300 mb-4 block"
-                            ></i>
-                            <h3
-                                class="text-xl font-semibold text-gray-700 mb-2"
-                            >
+                        <div v-if="categories.data.length === 0" class="text-center py-12 px-4">
+                            <i class="ri-folder-open-line text-6xl text-gray-300 mb-4 block"></i>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">
                                 No se encontraron categorías
                             </h3>
                             <p class="text-gray-500 mb-6">
                                 {{
                                     search
-                                        ? "Intenta con otra búsqueda"
-                                        : "No hay categorías registradas aún"
+                                        ? 'Intenta con otra búsqueda'
+                                        : 'No hay categorías registradas aún'
                                 }}
                             </p>
-                            <button
-                                v-if="search"
-                                @click="clearSearch"
-                                class="btn btn-ghost"
-                            >
+                            <button v-if="search" @click="clearSearch" class="btn btn-ghost">
                                 Limpiar búsqueda
                             </button>
                         </div>
@@ -214,15 +194,11 @@ const formatDate = (dateString) => {
                                                         class="!flex text-white rounded-lg w-10 h-10 justify-center items-center"
                                                         :style="{
                                                             backgroundColor:
-                                                                category.color ||
-                                                                '#6b7280',
+                                                                category.color || '#6b7280',
                                                         }"
                                                     >
                                                         <i
-                                                            :class="
-                                                                category.icon ||
-                                                                'ri-hashtag'
-                                                            "
+                                                            :class="category.icon || 'ri-hashtag'"
                                                             class="text-xl"
                                                         ></i>
                                                     </div>
@@ -232,14 +208,10 @@ const formatDate = (dateString) => {
                                                         {{ category.name }}
                                                     </div>
                                                     <div
-                                                        v-if="
-                                                            category.description
-                                                        "
+                                                        v-if="category.description"
                                                         class="text-xs opacity-70 truncate max-w-[200px]"
                                                     >
-                                                        {{
-                                                            category.description
-                                                        }}
+                                                        {{ category.description }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -251,49 +223,32 @@ const formatDate = (dateString) => {
                                         </td>
                                         <td>
                                             <span class="badge badge-neutral"
-                                                >{{
-                                                    category.songs_count
-                                                }}
-                                                canciones</span
+                                                >{{ category.songs_count }} canciones</span
                                             >
                                         </td>
                                         <td>
                                             <div class="text-sm opacity-70">
-                                                {{
-                                                    formatDate(
-                                                        category.created_at
-                                                    )
-                                                }}
+                                                {{ formatDate(category.created_at) }}
                                             </div>
                                         </td>
                                         <td>
                                             <div class="flex justify-end gap-2">
                                                 <Link
                                                     :href="
-                                                        route(
-                                                            'admin.categories.edit',
-                                                            category.id
-                                                        )
+                                                        route('admin.categories.edit', category.id)
                                                     "
                                                     class="btn btn-warning btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-edit-2-line"
-                                                    ></i>
+                                                    <i class="ri-edit-2-line"></i>
                                                     Editar
                                                 </Link>
                                                 <button
                                                     @click="
-                                                        deleteCategory(
-                                                            category.id,
-                                                            category.name
-                                                        )
+                                                        deleteCategory(category.id, category.name)
                                                     "
                                                     class="btn btn-error btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-delete-bin-line"
-                                                    ></i>
+                                                    <i class="ri-delete-bin-line"></i>
                                                     Eliminar
                                                 </button>
                                             </div>
@@ -304,28 +259,19 @@ const formatDate = (dateString) => {
                         </div>
 
                         <!-- Paginación -->
-                        <div
-                            v-if="categories.links.length > 3"
-                            class="border-t p-4"
-                        >
+                        <div v-if="categories.links.length > 3" class="border-t p-4">
                             <div
                                 class="flex flex-col sm:flex-row justify-between items-center gap-4"
                             >
                                 <div class="text-sm text-gray-600">
                                     Mostrando
-                                    <span class="font-semibold">{{
-                                        categories.from
-                                    }}</span>
+                                    <span class="font-semibold">{{ categories.from }}</span>
                                     a
-                                    <span class="font-semibold">{{
-                                        categories.to
-                                    }}</span>
+                                    <span class="font-semibold">{{ categories.to }}</span>
                                     de
-                                    <span class="font-semibold">{{
-                                        categories.total
-                                    }}</span>
+                                    <span class="font-semibold">{{ categories.total }}</span>
                                 </div>
-                                <Pagination  :links="categories.links" />
+                                <Pagination :links="categories.links" />
                             </div>
                         </div>
                     </div>

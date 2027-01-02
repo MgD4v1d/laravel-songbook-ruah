@@ -10,8 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureChoirMember
 {
-
-    public function __construct(private IdTokenVerifier $verifier){}
+    public function __construct(private IdTokenVerifier $verifier) {}
 
     /**
      * Handle an incoming request.

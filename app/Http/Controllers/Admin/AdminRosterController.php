@@ -16,28 +16,26 @@ class AdminRosterController extends Controller
 {
     public function index(): Response
     {
-        $rosters = Roster::withCount(['entries as choir_count' => fn ($q) => $q->where('choir', 'like', '%' . config('services.roster.choir') . '%')])
+        $rosters = Roster::withCount(['entries as choir_count' => fn ($q) => $q->where('choir', 'like', '%'.config('services.roster.choir').'%')])
             ->orderByDesc('month')->get();
 
-        return Inertia::render('Admin/Rosters/Index',[
-            'rosters' => $rosters
+        return Inertia::render('Admin/Rosters/Index', [
+            'rosters' => $rosters,
         ]);
     }
-
 
     public function create(): Response
     {
         return Inertia::render('Admin/Rosters/Create');
     }
 
-
     public function store(Request $request, RosterReader $reader)
     {
         $request->validate([
-        'file' => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:10240',
+            'file' => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:10240',
         ], [
             'file.required' => 'Selecciona el archivo del rol.',
-            'file.mimes'    => 'El rol debe ser PDF o imagen (JPG, PNG, WEBP).',
+            'file.mimes' => 'El rol debe ser PDF o imagen (JPG, PNG, WEBP).',
         ]);
 
         set_time_limit(120); // Gemini puede tardar más de 30 s
@@ -49,17 +47,18 @@ class AdminRosterController extends Controller
             $data = $reader->read(Storage::path($path), $file->getMimeType());
         } catch (RuntimeException $e) {
             Storage::delete($path);
+
             return back()->withErrors(['file' => $e->getMessage()]);
         }
 
         $roster = DB::transaction(function () use ($data, $path) {
-            $existing = Roster::whereDate('month', $data['month'] . '-01')->first();
+            $existing = Roster::whereDate('month', $data['month'].'-01')->first();
             if ($existing) {
                 Storage::delete($existing->source_path); // el archivo anterior ya no sirve
             }
 
             $roster = Roster::updateOrCreate(
-                ['month' => $data['month'] . '-01'],
+                ['month' => $data['month'].'-01'],
                 ['source_path' => $path, 'status' => 'draft', 'published_at' => null],
             );
 
@@ -70,7 +69,7 @@ class AdminRosterController extends Controller
         });
 
         return redirect()->route('admin.rosters.edit', $roster)
-        ->with('success', 'Rol leído. Revísalo antes de publicar.');
+            ->with('success', 'Rol leído. Revísalo antes de publicar.');
     }
 
     public function edit(Roster $roster): Response
@@ -79,8 +78,8 @@ class AdminRosterController extends Controller
         $roster->load('entries');
 
         return Inertia::render('Admin/Rosters/Edit', [
-            'roster'    => $roster,
-            'choir'     => config('services.roster.choir'),
+            'roster' => $roster,
+            'choir' => config('services.roster.choir'),
             'sourceUrl' => route('admin.rosters.source', $roster),
         ]);
     }
@@ -88,10 +87,10 @@ class AdminRosterController extends Controller
     public function update(Request $request, Roster $roster)
     {
         $validate = $request->validate([
-            'entries'               => 'array',
-            'entries.*.date'        => 'required|date_format:Y-m-d',
-            'entries.*.time'        => 'required|date_format:H:i',
-            'entries.*.choir'       => 'required|string|max:100',
+            'entries' => 'array',
+            'entries.*.date' => 'required|date_format:Y-m-d',
+            'entries.*.time' => 'required|date_format:H:i',
+            'entries.*.choir' => 'required|string|max:100',
             'entries.*.celebration' => 'nullable|string|max:255',
         ]);
 
@@ -123,12 +122,11 @@ class AdminRosterController extends Controller
 
     public function destroy(Roster $roster)
     {
-        
+
         Storage::delete($roster->source_path); // el archivo anterior ya no sirve
         $roster->delete();
 
         return redirect()->route('admin.rosters.index')
-            ->with('success', "🗑️ Rol eliminado exitosamente");
+            ->with('success', '🗑️ Rol eliminado exitosamente');
     }
-
 }

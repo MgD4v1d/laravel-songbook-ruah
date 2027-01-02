@@ -36,12 +36,12 @@ return [
     ],
 
     'gemini' => [
-        'key'   => env('GEMINI_API_KEY'),
+        'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-flash-latest'),
     ],
 
     'roster' => [
-        'choir'    => env('ROSTER_CHOIR', 'RUAH'),
+        'choir' => env('ROSTER_CHOIR', 'RUAH'),
         'timezone' => env('ROSTER_TIMEZONE', 'America/Merida'),
     ],
 

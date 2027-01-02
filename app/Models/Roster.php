@@ -11,14 +11,14 @@ class Roster extends Model
         'month',
         'source_path',
         'status',
-        'published_at'
+        'published_at',
     ];
 
     protected function casts(): array
     {
-        return[
+        return [
             'month' => 'date:Y-m-d',
-            'published_at' => 'datetime'
+            'published_at' => 'datetime',
         ];
     }
 

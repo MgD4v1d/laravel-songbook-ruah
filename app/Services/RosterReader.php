@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Services;
 
@@ -8,31 +8,29 @@ use RuntimeException;
 
 class RosterReader
 {
-
     public function read(string $path, string $mimeType): array
     {
-       $response = Http::timeout(90)
+        $response = Http::timeout(90)
             ->withHeaders(['x-goog-api-key' => config('services.gemini.key')])
             ->post($this->endpoint(), [
                 'contents' => [[
                     'parts' => [
                         ['inline_data' => [
                             'mime_type' => $mimeType,
-                            'data'      => base64_encode(file_get_contents($path)),
+                            'data' => base64_encode(file_get_contents($path)),
                         ]],
                         ['text' => $this->prompt()],
                     ],
                 ]],
                 'generationConfig' => [
-                    'temperature'      => 0,
+                    'temperature' => 0,
                     'responseMimeType' => 'application/json',
-                    'responseSchema'   => $this->schema(),
+                    'responseSchema' => $this->schema(),
                 ],
             ]);
 
-
         if ($response->failed()) {
-            report(new RuntimeException('Gemini: ' . $response->body()));
+            report(new RuntimeException('Gemini: '.$response->body()));
             throw new RuntimeException('No se pudo leer el rol. Intenta de nuevo.');
         }
 
@@ -49,14 +47,13 @@ class RosterReader
     private function endpoint(): string
     {
         $model = config('services.gemini.model');
+
         return "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
     }
 
-    
-
     private function prompt(): string
     {
-        return <<<PROMPT
+        return <<<'PROMPT'
         Este documento es el rol mensual de coros de una parroquia católica en México.
         Extrae TODAS las misas de la tabla, de todos los coros.
 
@@ -76,15 +73,15 @@ class RosterReader
         return [
             'type' => 'OBJECT',
             'properties' => [
-                'month'   => ['type' => 'STRING'],
+                'month' => ['type' => 'STRING'],
                 'entries' => [
-                    'type'  => 'ARRAY',
+                    'type' => 'ARRAY',
                     'items' => [
                         'type' => 'OBJECT',
                         'properties' => [
-                            'date'        => ['type' => 'STRING'],
-                            'time'        => ['type' => 'STRING'],
-                            'choir'       => ['type' => 'STRING'],
+                            'date' => ['type' => 'STRING'],
+                            'time' => ['type' => 'STRING'],
+                            'choir' => ['type' => 'STRING'],
                             'celebration' => ['type' => 'STRING', 'nullable' => true],
                         ],
                         'required' => ['date', 'time', 'choir'],
@@ -100,20 +97,20 @@ class RosterReader
         $month = $data['month'];
         $valid = [];
 
-        try{
-            $start = Carbon::createFromFormat('Y-m-d', $month . '-01')->startOfDay();
-        } catch (\Throwable){
+        try {
+            $start = Carbon::createFromFormat('Y-m-d', $month.'-01')->startOfDay();
+        } catch (\Throwable) {
             throw new RuntimeException('No se pudo identificar el mes del rol.');
         }
 
         $from = $start->toDateString();
         $to = $start->copy()->endOfMonth()->addDays(7)->toDateString();
 
-        foreach($data['entries'] as $entry){
+        foreach ($data['entries'] as $entry) {
             // 1 date
-            try{
+            try {
                 $parsed = Carbon::createFromFormat('Y-m-d', $entry['date']);
-            }catch(\Throwable){
+            } catch (\Throwable) {
                 continue;
             }
 
@@ -133,7 +130,7 @@ class RosterReader
                 continue;
             }
 
-            $hour   = (int) $m[1];
+            $hour = (int) $m[1];
             $minute = (int) $m[2];
 
             if ($hour > 23 || $minute > 59) {
@@ -145,7 +142,7 @@ class RosterReader
             // 3) Coro
             $choir = trim($entry['choir'] ?? '');
 
-            if($choir === ''){
+            if ($choir === '') {
                 continue;
             }
 
@@ -153,17 +150,16 @@ class RosterReader
             $celebration = trim($entry['celebration'] ?? '') ?: null;
 
             $valid[] = [
-                'date'        => $date,
-                'time'        => $time,
-                'choir'       => $choir,
+                'date' => $date,
+                'time' => $time,
+                'choir' => $choir,
                 'celebration' => $celebration,
             ];
 
         }
 
-        usort($valid, fn ($a, $b) => ($a['date'] . $a['time']) <=> ($b['date'] . $b['time']));
+        usort($valid, fn ($a, $b) => ($a['date'].$a['time']) <=> ($b['date'].$b['time']));
 
         return ['month' => $month, 'entries' => $valid];
     }
-
 }

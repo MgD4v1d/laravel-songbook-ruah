@@ -1,4 +1,4 @@
-import { reactive } from "vue";
+import { reactive } from 'vue';
 
 interface ConfirmOptions {
     message: string;
@@ -17,7 +17,6 @@ const state = reactive({
     resolve: (_ok: boolean) => {},
 });
 
-
 const confirm = (options: ConfirmOptions | string): Promise<boolean> => {
     const o = typeof options === 'string' ? { message: options } : options;
     state.resolve(false); // si ya había una pregunta abierta, se responde "no"
@@ -28,7 +27,9 @@ const confirm = (options: ConfirmOptions | string): Promise<boolean> => {
         confirmText: o.confirmText ?? 'Aceptar',
         danger: o.danger ?? false,
     });
-    return new Promise(resolve => { state.resolve = resolve; });
+    return new Promise((resolve) => {
+        state.resolve = resolve;
+    });
 };
 
 const answer = (ok: boolean) => {
@@ -36,7 +37,6 @@ const answer = (ok: boolean) => {
     state.open = false;
     state.resolve(ok);
 };
-
 
 export function useConfirm() {
     return { state, confirm, answer };

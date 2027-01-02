@@ -12,17 +12,15 @@ class RosterEntry extends Model
         'time',
         'choir',
         'celebration',
-        'roster_id'
+        'roster_id',
     ];
-
 
     protected function casts(): array
     {
-        return[
+        return [
             'date' => 'date:Y-m-d',
         ];
     }
-
 
     public function roster(): BelongsTo
     {

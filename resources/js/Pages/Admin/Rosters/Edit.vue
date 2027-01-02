@@ -26,8 +26,7 @@ const form = useForm({
 const onlyOurs = ref(localStorage.getItem(STORAGE_KEY) === '1');
 
 // ¿La fila es de nuestro coro? (acepta "RUAH", "Coro Ruah", etc.)
-const isOurs = (entry) =>
-    (entry.choir ?? '').toLowerCase().includes(props.choir.toLowerCase());
+const isOurs = (entry) => (entry.choir ?? '').toLowerCase().includes(props.choir.toLowerCase());
 
 const oursCount = computed(() => form.entries.filter(isOurs).length);
 
@@ -70,7 +69,13 @@ const publish = async () => {
         alert('Tienes cambios sin guardar. Guárdalos antes de publicar.');
         return;
     }
-    if (await confirm({ title: '¿Publicar este rol?', message: 'Quedará visible en la app.', confirmText: 'Publicar' })) {
+    if (
+        await confirm({
+            title: '¿Publicar este rol?',
+            message: 'Quedará visible en la app.',
+            confirmText: 'Publicar',
+        })
+    ) {
         router.post(route('admin.rosters.publish', props.roster.id));
     }
 };
@@ -83,7 +88,9 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
 
     <AuthenticatedLayout>
         <template #header>
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div
+                class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+            >
                 <div>
                     <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                         <i class="ri-calendar-event-line"></i> Rol de {{ monthLabel }}
@@ -93,7 +100,9 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                         <strong>{{ oursCount }}</strong> de {{ choir }}
                         <span
                             class="badge badge-sm ml-2"
-                            :class="roster.status === 'published' ? 'badge-success' : 'badge-warning'"
+                            :class="
+                                roster.status === 'published' ? 'badge-success' : 'badge-warning'
+                            "
                         >
                             {{ roster.status === 'published' ? 'Publicado' : 'Borrador' }}
                         </span>
@@ -109,7 +118,10 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                         :disabled="form.processing || !form.isDirty"
                         @click="save"
                     >
-                        <span v-if="form.processing" class="loading loading-spinner loading-xs"></span>
+                        <span
+                            v-if="form.processing"
+                            class="loading loading-spinner loading-xs"
+                        ></span>
                         <i v-else class="ri-save-line text-lg"></i>
                         Guardar
                     </button>
@@ -139,7 +151,11 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                         <div class="card-body p-4">
                             <div class="flex justify-between items-center mb-2">
                                 <h3 class="font-semibold text-gray-800">Archivo original</h3>
-                                <a :href="sourceUrl" target="_blank" class="link link-hover text-sm">
+                                <a
+                                    :href="sourceUrl"
+                                    target="_blank"
+                                    class="link link-hover text-sm"
+                                >
                                     Abrir en otra pestaña <i class="ri-external-link-line"></i>
                                 </a>
                             </div>
@@ -156,7 +172,11 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                         <div class="card-body p-4">
                             <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                                 <label class="label cursor-pointer gap-2">
-                                    <input v-model="onlyOurs" type="checkbox" class="toggle toggle-primary toggle-sm" />
+                                    <input
+                                        v-model="onlyOurs"
+                                        type="checkbox"
+                                        class="toggle toggle-primary toggle-sm"
+                                    />
                                     <span class="label-text">Solo {{ choir }}</span>
                                 </label>
                                 <button class="btn btn-outline btn-sm gap-1" @click="addEntry">
@@ -190,11 +210,18 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                                                         v-model="entry.date"
                                                         type="date"
                                                         class="input input-bordered input-sm w-full"
-                                                        :class="{ 'input-error': rowError(i, 'date') }"
+                                                        :class="{
+                                                            'input-error': rowError(i, 'date'),
+                                                        }"
                                                     />
-                                                    <span class="text-xs opacity-60 w-8">{{ weekday(entry.date) }}</span>
+                                                    <span class="text-xs opacity-60 w-8">{{
+                                                        weekday(entry.date)
+                                                    }}</span>
                                                 </div>
-                                                <p v-if="rowError(i, 'date')" class="text-error text-xs mt-1">
+                                                <p
+                                                    v-if="rowError(i, 'date')"
+                                                    class="text-error text-xs mt-1"
+                                                >
                                                     {{ rowError(i, 'date') }}
                                                 </p>
                                             </td>
@@ -205,7 +232,10 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                                                     class="input input-bordered input-sm w-full"
                                                     :class="{ 'input-error': rowError(i, 'time') }"
                                                 />
-                                                <p v-if="rowError(i, 'time')" class="text-error text-xs mt-1">
+                                                <p
+                                                    v-if="rowError(i, 'time')"
+                                                    class="text-error text-xs mt-1"
+                                                >
                                                     {{ rowError(i, 'time') }}
                                                 </p>
                                             </td>
@@ -219,7 +249,10 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                                                         'font-semibold': isOurs(entry),
                                                     }"
                                                 />
-                                                <p v-if="rowError(i, 'choir')" class="text-error text-xs mt-1">
+                                                <p
+                                                    v-if="rowError(i, 'choir')"
+                                                    class="text-error text-xs mt-1"
+                                                >
                                                     {{ rowError(i, 'choir') }}
                                                 </p>
                                             </td>
@@ -244,7 +277,10 @@ const rowError = (index, field) => form.errors[`entries.${index}.${field}`];
                                     </tbody>
                                 </table>
 
-                                <p v-if="form.entries.length === 0" class="text-center text-gray-500 py-8">
+                                <p
+                                    v-if="form.entries.length === 0"
+                                    class="text-center text-gray-500 py-8"
+                                >
                                     Este rol no tiene misas. Agrega una con "Agregar misa".
                                 </p>
                             </div>

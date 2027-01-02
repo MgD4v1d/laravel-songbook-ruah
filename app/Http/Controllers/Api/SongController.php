@@ -197,15 +197,15 @@ class SongController extends Controller
     {
         $validated = $request->validate([
             'per_page' => 'sometimes|integer|min:1|max:100',
-            'search'   => 'nullable|string|max:100',
-            'sort_by'  => 'sometimes|in:title,artist,key,created_at,updated_at',
-            'order'    => 'sometimes|in:asc,desc',
+            'search' => 'nullable|string|max:100',
+            'sort_by' => 'sometimes|in:title,artist,key,created_at,updated_at',
+            'order' => 'sometimes|in:asc,desc',
         ]);
 
         $perPage = (int) ($validated['per_page'] ?? 15);
-        $search  = $validated['search'] ?? null;
-        $sortBy  = $validated['sort_by'] ?? 'title';
-        $order   = $validated['order'] ?? 'asc';
+        $search = $validated['search'] ?? null;
+        $sortBy = $validated['sort_by'] ?? 'title';
+        $order = $validated['order'] ?? 'asc';
 
         $query = Song::query()->with('categories:id,name,slug');
 

@@ -1,10 +1,10 @@
 <script setup>
-import Pagination from "@/Components/Pagination.vue";
-import { useConfirm } from "@/Composables/useConfirm";
-import { useFilters } from "@/Composables/useFilters";
-import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import { Head, Link, router } from "@inertiajs/vue3";
-import { toRefs } from "vue";
+import Pagination from '@/Components/Pagination.vue';
+import { useConfirm } from '@/Composables/useConfirm';
+import { useFilters } from '@/Composables/useFilters';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { toRefs } from 'vue';
 
 const props = defineProps({
     songs: Object,
@@ -15,30 +15,38 @@ const props = defineProps({
 
 const { confirm } = useConfirm();
 
+const seasonMap = Object.fromEntries(props.seasonOptions.map((s) => [s.value, s]));
 
-const seasonMap = Object.fromEntries(
-    props.seasonOptions.map(s => [s.value, s])
-);
-
-const {filters, apply: searchSongs, reset: clearSearch, isActive} = useFilters(
-    "/admin/songs",
-    props.filters,
-    {search: "",  filter: "all", category: "", season: ""}
-);
+const {
+    filters,
+    apply: searchSongs,
+    reset: clearSearch,
+    isActive,
+} = useFilters('/admin/songs', props.filters, {
+    search: '',
+    filter: 'all',
+    category: '',
+    season: '',
+});
 
 const { search, filter, category, season } = toRefs(filters);
 
-
 const deleteSong = async (id, title) => {
-    if (await confirm({ message: `Se eliminará "${title}".`, confirmText: "Eliminar", danger: true })) {
-        router.delete(`/admin/songs/${id}`, { preserveScroll: true, });
+    if (
+        await confirm({
+            message: `Se eliminará "${title}".`,
+            confirmText: 'Eliminar',
+            danger: true,
+        })
+    ) {
+        router.delete(`/admin/songs/${id}`, { preserveScroll: true });
     }
 };
 
 const goToEdit = (songId) => {
     // Guardar Url actual en localStorage
-    localStorage.setItem("songs_return_url", window.location.href);
-    router.visit(route("admin.songs.edit", songId));
+    localStorage.setItem('songs_return_url', window.location.href);
+    router.visit(route('admin.songs.edit', songId));
 };
 
 const formatDate = (dateString) => {
@@ -48,19 +56,19 @@ const formatDate = (dateString) => {
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) {
-        return "Hoy";
+        return 'Hoy';
     } else if (diffDays === 1) {
-        return "Ayer";
+        return 'Ayer';
     } else if (diffDays < 7) {
         return `Hace ${diffDays} días`;
     } else if (diffDays < 30) {
         const weeks = Math.floor(diffDays / 7);
-        return `Hace ${weeks} ${weeks === 1 ? "semana" : "semanas"}`;
+        return `Hace ${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`;
     } else {
-        return date.toLocaleDateString("es-MX", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
+        return date.toLocaleDateString('es-MX', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
         });
     }
 };
@@ -75,19 +83,14 @@ const formatDate = (dateString) => {
                 class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
             >
                 <div>
-                    <h2
-                        class="font-semibold text-2xl text-gray-800 leading-tight"
-                    >
+                    <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
                         <i class="ri-music-ai-fill"></i> Gestionar Canciones
                     </h2>
                     <p class="text-sm text-gray-600 mt-1">
                         {{ songs.total }} canciones en tu biblioteca
                     </p>
                 </div>
-                <Link
-                    :href="route('admin.songs.create')"
-                    class="btn btn-primary gap-2"
-                >
+                <Link :href="route('admin.songs.create')" class="btn btn-primary gap-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-5 w-5"
@@ -140,9 +143,7 @@ const formatDate = (dateString) => {
                                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                                             />
                                         </svg>
-                                        <span class="hidden sm:inline"
-                                            >Buscar</span
-                                        >
+                                        <span class="hidden sm:inline">Buscar</span>
                                     </button>
                                 </div>
                             </div>
@@ -155,11 +156,7 @@ const formatDate = (dateString) => {
                                     v-model="category"
                                 >
                                     <option value="">Todas las categorías</option>
-                                    <option
-                                        v-for="cat in categories"
-                                        :key="cat.id"
-                                        :value="cat.id"
-                                    >
+                                    <option v-for="cat in categories" :key="cat.id" :value="cat.id">
                                         {{ cat.name }}
                                     </option>
                                 </select>
@@ -244,7 +241,10 @@ const formatDate = (dateString) => {
                         <div class="text-xs">
                             <span v-if="search">Búsqueda: "{{ search }}"</span>
                             <span v-if="search && category"> | </span>
-                            <span v-if="category">Categoría: {{ categories.find(c => c.id == category)?.name }}</span>
+                            <span v-if="category"
+                                >Categoría:
+                                {{ categories.find((c) => c.id == category)?.name }}</span
+                            >
                             <span v-if="season">Tiempo: {{ seasonMap[season]?.label }}</span>
                         </div>
                     </div>
@@ -254,10 +254,7 @@ const formatDate = (dateString) => {
                 <div class="card bg-base-100 shadow-xl">
                     <div class="card-body p-0">
                         <!-- Empty state -->
-                        <div
-                            v-if="songs.data.length === 0"
-                            class="text-center py-12 px-4"
-                        >
+                        <div v-if="songs.data.length === 0" class="text-center py-12 px-4">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 class="h-24 w-24 mx-auto text-gray-300 mb-4"
@@ -272,16 +269,14 @@ const formatDate = (dateString) => {
                                     d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
                                 />
                             </svg>
-                            <h3
-                                class="text-xl font-semibold text-gray-700 mb-2"
-                            >
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">
                                 No se encontraron canciones
                             </h3>
                             <p class="text-gray-500 mb-6">
                                 {{
                                     search
-                                        ? "Intenta con otra búsqueda"
-                                        : "Comienza agregando tu primera canción"
+                                        ? 'Intenta con otra búsqueda'
+                                        : 'Comienza agregando tu primera canción'
                                 }}
                             </p>
                             <Link
@@ -291,11 +286,7 @@ const formatDate = (dateString) => {
                             >
                                 Agregar Primera Canción
                             </Link>
-                            <button
-                                v-else
-                                @click="clearSearch"
-                                class="btn btn-ghost"
-                            >
+                            <button v-else @click="clearSearch" class="btn btn-ghost">
                                 Limpiar búsqueda
                             </button>
                         </div>
@@ -317,24 +308,16 @@ const formatDate = (dateString) => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr
-                                        v-for="song in songs.data"
-                                        :key="song.id"
-                                        class="hover"
-                                    >
+                                    <tr v-for="song in songs.data" :key="song.id" class="hover">
                                         <!-- Canción -->
                                         <td>
-                                            <div
-                                                class="flex items-center gap-3"
-                                            >
+                                            <div class="flex items-center gap-3">
                                                 <div class="avatar placeholder">
                                                     <div
                                                         class="!flex bg-primary text-primary-content rounded-full w-12 justify-center items-center"
                                                     >
                                                         <span class="text-xl">
-                                                            <i
-                                                                class="ri-music-2-line"
-                                                            ></i>
+                                                            <i class="ri-music-2-line"></i>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -342,9 +325,7 @@ const formatDate = (dateString) => {
                                                     <div class="font-bold">
                                                         {{ song.title }}
                                                     </div>
-                                                    <div
-                                                        class="text-sm opacity-70"
-                                                    >
+                                                    <div class="text-sm opacity-70">
                                                         {{ song.artist }}
                                                     </div>
                                                 </div>
@@ -355,7 +336,10 @@ const formatDate = (dateString) => {
                                         <td>
                                             <div class="flex flex-wrap gap-1">
                                                 <div
-                                                    v-if="song.categories && song.categories.length > 0"
+                                                    v-if="
+                                                        song.categories &&
+                                                        song.categories.length > 0
+                                                    "
                                                     class="flex flex-wrap gap-1"
                                                 >
                                                     <span
@@ -366,10 +350,7 @@ const formatDate = (dateString) => {
                                                         {{ category.name }}
                                                     </span>
                                                 </div>
-                                                <span
-                                                    v-else
-                                                    class="text-sm opacity-50"
-                                                >
+                                                <span v-else class="text-sm opacity-50">
                                                     Sin categorías
                                                 </span>
                                             </div>
@@ -383,8 +364,12 @@ const formatDate = (dateString) => {
                                                     :key="slug"
                                                     class="badge badge-outline badge-xs gap-1"
                                                 >
-                                                    <span class="w-2 h-2 rounded-full"
-                                                        :style="{ backgroundColor: seasonMap[slug]?.color }"></span>
+                                                    <span
+                                                        class="w-2 h-2 rounded-full"
+                                                        :style="{
+                                                            backgroundColor: seasonMap[slug]?.color,
+                                                        }"
+                                                    ></span>
                                                     {{ seasonMap[slug]?.label ?? slug }}
                                                 </span>
                                             </div>
@@ -417,26 +402,18 @@ const formatDate = (dateString) => {
                                                     v-if="song.tempo"
                                                     class="badge badge-secondary badge-sm"
                                                 >
-                                                    <i
-                                                        class="ri-timer-line text-base"
-                                                    ></i>
+                                                    <i class="ri-timer-line text-base"></i>
                                                     {{ song.tempo }}
                                                 </div>
                                                 <div
                                                     v-if="song.rhythm"
                                                     class="badge badge-accent badge-sm"
                                                 >
-                                                    <i
-                                                        class="ri-voiceprint-fill text-base"
-                                                    ></i>
+                                                    <i class="ri-voiceprint-fill text-base"></i>
                                                     {{ song.rhythm }}
                                                 </div>
                                                 <div
-                                                    v-if="
-                                                        !song.key &&
-                                                        !song.tempo &&
-                                                        !song.rhythm
-                                                    "
+                                                    v-if="!song.key && !song.tempo && !song.rhythm"
                                                     class="text-sm opacity-50"
                                                 >
                                                     Sin info musical
@@ -450,25 +427,19 @@ const formatDate = (dateString) => {
                                                 v-if="song.video_url"
                                                 class="badge badge-error badge-sm gap-1 text-white"
                                             >
-                                                <i
-                                                    class="ri-youtube-line text-base"
-                                                ></i>
+                                                <i class="ri-youtube-line text-base"></i>
                                                 Video
                                             </div>
-                                            <span
-                                                v-else
-                                                class="text-sm opacity-50"
-                                                >-</span
-                                            >
+                                            <span v-else class="text-sm opacity-50">-</span>
                                         </td>
 
                                         <td>
                                             <div
                                                 class="tooltip tooltip-right"
                                                 :data-tip="
-                                                    new Date(
-                                                        song.created_at
-                                                    ).toLocaleString('es-MX')
+                                                    new Date(song.created_at).toLocaleString(
+                                                        'es-MX',
+                                                    )
                                                 "
                                             >
                                                 <div
@@ -488,11 +459,7 @@ const formatDate = (dateString) => {
                                                             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                                                         />
                                                     </svg>
-                                                    <span>{{
-                                                        formatDate(
-                                                            song.created_at
-                                                        )
-                                                    }}</span>
+                                                    <span>{{ formatDate(song.created_at) }}</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -501,40 +468,24 @@ const formatDate = (dateString) => {
                                         <td>
                                             <div class="flex justify-end gap-2">
                                                 <Link
-                                                    :href="
-                                                        route(
-                                                            'admin.songs.show',
-                                                            song.id
-                                                        )
-                                                    "
+                                                    :href="route('admin.songs.show', song.id)"
                                                     class="btn btn-success btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-eye-line text-base"
-                                                    ></i>
+                                                    <i class="ri-eye-line text-base"></i>
                                                     Ver
                                                 </Link>
                                                 <button
                                                     @click="goToEdit(song.id)"
                                                     class="btn btn-warning btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-edit-2-line text-base"
-                                                    ></i>
+                                                    <i class="ri-edit-2-line text-base"></i>
                                                     Editar
                                                 </button>
                                                 <button
-                                                    @click="
-                                                        deleteSong(
-                                                            song.id,
-                                                            song.title
-                                                        )
-                                                    "
+                                                    @click="deleteSong(song.id, song.title)"
                                                     class="btn btn-error btn-xs gap-1"
                                                 >
-                                                    <i
-                                                        class="ri-delete-bin-line text-base"
-                                                    ></i>
+                                                    <i class="ri-delete-bin-line text-base"></i>
                                                     Eliminar
                                                 </button>
                                             </div>
@@ -552,17 +503,11 @@ const formatDate = (dateString) => {
                                 <!-- Info de resultados -->
                                 <div class="text-sm text-gray-600">
                                     Mostrando
-                                    <span class="font-semibold">{{
-                                        songs.from
-                                    }}</span>
+                                    <span class="font-semibold">{{ songs.from }}</span>
                                     a
-                                    <span class="font-semibold">{{
-                                        songs.to
-                                    }}</span>
+                                    <span class="font-semibold">{{ songs.to }}</span>
                                     de
-                                    <span class="font-semibold">{{
-                                        songs.total
-                                    }}</span>
+                                    <span class="font-semibold">{{ songs.total }}</span>
                                     canciones
                                 </div>
 

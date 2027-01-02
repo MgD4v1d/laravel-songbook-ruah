@@ -25,7 +25,7 @@ class SongResource extends JsonResource
             'tempo' => $this->tempo,
             'videoUrl' => $this->video_url,
             'seasons' => $this->seasons?->map->value ?? ['general'],
-            'categories' => $this->categories->map(function($category){
+            'categories' => $this->categories->map(function ($category) {
                 return [
                     'id' => $category->id,
                     'name' => $category->name,

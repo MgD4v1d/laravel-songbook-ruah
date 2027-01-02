@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Song;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SongSeeder extends Seeder
@@ -17,7 +16,7 @@ class SongSeeder extends Seeder
             'title' => 'Gloria (San juan pablo II)',
             'artist' => 'San juan pablo II / Pbro. Alvaro Carrilo',
             'key' => 'C -4',
-            'lyrics' => "**Gloria , Gloria, a Dios en el Cielo**  
+            'lyrics' => '**Gloria , Gloria, a Dios en el Cielo**  
                         **y en la tierra paz a los hombres**  
                         **que Ama el Señor (2 veces)**
 
@@ -44,13 +43,12 @@ class SongSeeder extends Seeder
                         **Gloria , Gloria, a Dios en el Cielo**  
                         **y en la tierra paz,**  
                         **a los hombres que Ama el Señor,**  
-                        **a los hombres que Ama el Señor.**",
+                        **a los hombres que Ama el Señor.**',
             'rhythm' => 'CanadianRock',
             'tempo' => '130',
-            'video_url' => ''
+            'video_url' => '',
 
         ]);
-
 
         Song::factory()->count(10)->create();
     }

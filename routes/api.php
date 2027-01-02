@@ -13,18 +13,16 @@ Route::post('/auth/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1') // Limitar a 5 intentos por minuto
     ->name('api.login');
 
+Route::middleware('api.key')->group(function () {
 
-
-Route::middleware('api.key')->group(function(){
-
-    Route::prefix('categories')->group(function(){
+    Route::prefix('categories')->group(function () {
         Route::get('/', [CategoryController::class, 'index']);
         Route::get('/last-modified', [CategoryController::class, 'lastModified']);
         Route::get('/stats', [CategoryController::class, 'stats']);
         Route::get('/{slug}', [CategoryController::class, 'show']);
     });
 
-    Route::prefix('songs')->group(function(){
+    Route::prefix('songs')->group(function () {
         Route::get('/metadata', [SongController::class, 'metadata']);
         Route::get('/metadata/category/{categorySlug}', [SongController::class, 'metadataByCategory']);
         Route::get('/recent', [SongController::class, 'recent']);
@@ -62,6 +60,5 @@ Route::middleware(['auth:api', 'admin'])->group(function () {
 Route::middleware('bot.api.key')->group(function () {
     Route::post('/telegram/song', [TelegramSongController::class, 'store']);
 });
-
 
 Route::get('/health', [SongController::class, 'health']);

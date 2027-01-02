@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Services;
+
 use Illuminate\Validation\ValidationException;
 
 class TelegramSongTextParser
@@ -10,8 +12,8 @@ class TelegramSongTextParser
 
         [$header, $body] = self::splitHeaderAndBody($text);
 
-        $title    = self::extractField($header, 'T[ií]tulo');
-        $artist   = self::extractField($header, 'Artista');
+        $title = self::extractField($header, 'T[ií]tulo');
+        $artist = self::extractField($header, 'Artista');
         $category = self::extractField($header, 'Categor[ií]a');
 
         if (! $title) {
@@ -34,7 +36,6 @@ class TelegramSongTextParser
         ];
     }
 
-
     private static function splitHeaderAndBody(string $text): array
     {
         $lines = explode("\n", $text);
@@ -44,6 +45,7 @@ class TelegramSongTextParser
         foreach ($lines as $i => $line) {
             if (preg_match('/^\s*(T[ií]tulo|Artista|Categor[ií]a)\s*:/iu', $line)) {
                 $headerLines[] = $line;
+
                 continue;
             }
 
@@ -56,11 +58,12 @@ class TelegramSongTextParser
             $bodyStart !== null ? implode("\n", array_slice($lines, $bodyStart)) : '',
         ];
     }
-    
+
     private static function extractField(string $header, string $labelPattern): ?string
     {
-        if (preg_match('/^\s*' . $labelPattern . '\s*:\s*(.+)$/mu', $header, $m)) {
+        if (preg_match('/^\s*'.$labelPattern.'\s*:\s*(.+)$/mu', $header, $m)) {
             $value = trim($m[1]);
+
             return $value !== '' ? $value : null;
         }
 

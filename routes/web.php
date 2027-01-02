@@ -47,7 +47,6 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::post('rosters/{roster}/publish', [AdminRosterController::class, 'publish'])->name('rosters.publish');
     Route::get('rosters/{roster}/source', [AdminRosterController::class, 'source'])->name('rosters.source');
 
-
     // Rutas de miembros (admin)
     Route::resource('members', AdminMemberController::class)->only(['index', 'store', 'update', 'destroy']);
 

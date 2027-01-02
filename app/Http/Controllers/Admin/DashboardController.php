@@ -20,14 +20,14 @@ class DashboardController extends Controller
 
         return Inertia::render('Dashboard', [
             'stats' => [
-                'total_songs'    => Song::count(),
-                'general'   => Song::whereJsonContains('seasons', 'general')->count(),
+                'total_songs' => Song::count(),
+                'general' => Song::whereJsonContains('seasons', 'general')->count(),
                 'active_members' => Member::where('active', true)->count(),
             ],
-            'choir'      => $choir,
-            'nextMonth'  => $nextMonth->toDateString(),
+            'choir' => $choir,
+            'nextMonth' => $nextMonth->toDateString(),
             'nextRoster' => Roster::whereDate('month', $nextMonth)->first(['id', 'status']),
-            'upcoming'   => RosterEntry::query()
+            'upcoming' => RosterEntry::query()
                 ->join('rosters', 'rosters.id', '=', 'roster_entries.roster_id')
                 ->where('rosters.status', 'published')
                 ->where('roster_entries.date', '>=', $today->toDateString())
@@ -37,7 +37,7 @@ class DashboardController extends Controller
                 ->orderByDesc('rosters.month') // si dos roles cubren el mismo día, gana el más reciente
                 ->limit(10)
                 ->get(['roster_entries.date', 'roster_entries.time', 'roster_entries.celebration'])
-                ->unique(fn ($e) => $e->date->toDateString() . ' ' . $e->time)
+                ->unique(fn ($e) => $e->date->toDateString().' '.$e->time)
                 ->take(5)
                 ->values(),
         ]);

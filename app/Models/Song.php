@@ -15,7 +15,6 @@ class Song extends Model
 {
     use HasFactory, SoftDeletes;
 
-
     protected $fillable = [
         'title',
         'artist',
@@ -27,7 +26,6 @@ class Song extends Model
         'video_url',
         'seasons',
     ];
-
 
     protected function casts(): array
     {
@@ -45,9 +43,9 @@ class Song extends Model
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class)
-                    ->withPivot('order')
-                    ->withTimestamps()
-                    ->orderByPivot('order');
+            ->withPivot('order')
+            ->withTimestamps()
+            ->orderByPivot('order');
     }
 
     /**
@@ -63,11 +61,9 @@ class Song extends Model
                 $song->lyrics = $song->blocksToPlainText();
             }
 
-
-            if (!$song->seasons || $song->seasons->isEmpty() || $song->seasons->contains(LiturgicalSeason::General)) {
+            if (! $song->seasons || $song->seasons->isEmpty() || $song->seasons->contains(LiturgicalSeason::General)) {
                 $song->seasons = [LiturgicalSeason::General];
-            } 
-
+            }
 
         });
     }
@@ -77,18 +73,19 @@ class Song extends Model
      */
     public function blocksToPlainText(): string
     {
-        if (!$this->lyrics_blocks) {
+        if (! $this->lyrics_blocks) {
             return $this->lyrics ?? '';
         }
 
         return collect($this->lyrics_blocks)
-            ->map(function($block) {
+            ->map(function ($block) {
                 $content = $block['content'] ?? '';
                 // Remover acordes [Am], [C], [G7], etc.
                 $content = preg_replace('/\[[^\]]+\]/', '', $content);
                 // Remover marcadores de formato
                 $content = preg_replace('/\*\*(.*?)\*\*/s', '$1', $content);
                 $content = preg_replace('/_(.*?)_/s', '$1', $content);
+
                 return $content;
             })
             ->filter()
@@ -111,28 +108,22 @@ class Song extends Model
             return LyricsBlockParser::parse($this->attributes['lyrics']);
         }
 
-
         return [];
     }
-    
-
 
     /**
-    * Scope para Búsqueda con LIKE en título, artista y letra.
-    * 
-    */
-
+     * Scope para Búsqueda con LIKE en título, artista y letra.
+     */
     public function scopeSearch(Builder $query, string $search): void
     {
-        $searchTerm = '%' .$search . '%';
+        $searchTerm = '%'.$search.'%';
 
-        $query->where(function($q) use ($searchTerm){
+        $query->where(function ($q) use ($searchTerm) {
             $q->where('title', 'LIKE', $searchTerm)
-              ->orWhere('artist', 'LIKE', $searchTerm)
-              ->orWhere('lyrics', 'LIKE', $searchTerm);
+                ->orWhere('artist', 'LIKE', $searchTerm)
+                ->orWhere('lyrics', 'LIKE', $searchTerm);
         });
     }
-
 
     /**
      * Scope para ordenar alfabéticamente
@@ -142,15 +133,13 @@ class Song extends Model
         $query->orderBy('title', 'asc');
     }
 
-
     /**
      * Scope para filtrar por slug de categoría
      */
     public function scopeByCategorySlug(Builder $query, string $slug): void
     {
-        $query->whereHas('categories', function($q) use ($slug) {
+        $query->whereHas('categories', function ($q) use ($slug) {
             $q->where('categories.slug', $slug);
         });
     }
-
 }

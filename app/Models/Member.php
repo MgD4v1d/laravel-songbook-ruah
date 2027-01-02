@@ -13,14 +13,12 @@ class Member extends Model
         'active',
     ];
 
-
     protected function casts(): array
     {
         return [
             'active' => 'boolean',
         ];
     }
-
 
     protected function email(): Attribute
     {

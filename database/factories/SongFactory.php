@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Song;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Song>
+ * @extends Factory<Song>
  */
 class SongFactory extends Factory
 {
@@ -31,7 +32,6 @@ class SongFactory extends Factory
 
         $song = $this->faker->randomElement($songs);
 
-
         return [
             'title' => $song['title'],
             'artist' => $song['artist'],
@@ -39,22 +39,21 @@ class SongFactory extends Factory
             'rhythm' => $this->faker->randomElement(['70sDisco1', ' Jive', '80sDiscoBeat', 'RoseDisco', 'BoleroLento', 'PopBossa', '60sPianoPop', '90sGuitarPop']),
             'tempo' => $this->faker->randomElement(['91', '130', '75', '120', '80', '60']),
             'lyrics' => $this->generateLyrics(),
-            'video_url' => $this->faker->boolean(30) ? 'https://www.youtube.com/watch?v=' . $this->faker->lexify('???????????') : null
+            'video_url' => $this->faker->boolean(30) ? 'https://www.youtube.com/watch?v='.$this->faker->lexify('???????????') : null,
         ];
     }
 
-
     private function generateLyrics(): string
     {
-        return "## Verso 1\n" . 
-               "Santo, santo, santo es el Señor\n" .
-               "Santo, santo, Dios del universo\n\n" .
-               "## Coro\n" .
-               "Llenos están el cielo y la tierra\n" .
-               "de tu gloria, Señor\n\n" .
-               "## Verso 2\n" .
-               "Hosanna en el cielo\n" .
-               "Bendito el que viene\n" .
-               "en nombre del Señor";
+        return "## Verso 1\n".
+               "Santo, santo, santo es el Señor\n".
+               "Santo, santo, Dios del universo\n\n".
+               "## Coro\n".
+               "Llenos están el cielo y la tierra\n".
+               "de tu gloria, Señor\n\n".
+               "## Verso 2\n".
+               "Hosanna en el cielo\n".
+               "Bendito el que viene\n".
+               'en nombre del Señor';
     }
 }

@@ -7,14 +7,14 @@ import { useConfirm } from '@/Composables/useConfirm';
 const { confirm } = useConfirm();
 
 const { category } = defineProps({
-    category: Object
+    category: Object,
 });
 
 const form = useForm({
     name: category.name,
     slug: category.slug,
     description: category.description || '',
-    order: category.order || 0
+    order: category.order || 0,
 });
 
 const returnUrl = ref(null);
@@ -24,14 +24,21 @@ onMounted(() => {
 });
 
 const deleteCategory = async () => {
-    if (!(await confirm({ message: `Se eliminará la categoría "${category.name}".`, confirmText: 'Eliminar', danger: true }))) return;
+    if (
+        !(await confirm({
+            message: `Se eliminará la categoría "${category.name}".`,
+            confirmText: 'Eliminar',
+            danger: true,
+        }))
+    )
+        return;
     router.delete(route('admin.categories.destroy', category.id), {
         onSuccess: () => {
             if (returnUrl.value) {
                 localStorage.removeItem('categories_return_url');
                 router.visit(returnUrl.value);
             }
-        }
+        },
     });
 };
 
@@ -56,7 +63,7 @@ const submit = () => {
                 localStorage.removeItem('categories_return_url');
                 router.visit(returnUrl.value);
             }
-        }
+        },
     });
 };
 
@@ -84,11 +91,20 @@ const goBack = () => {
                         {{ category.name }}
                     </p>
                 </div>
-                <button
-                    @click="goBack"
-                    class="btn btn-neutral gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                <button @click="goBack" class="btn btn-neutral gap-2">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                        />
                     </svg>
                     Volver
                 </button>
@@ -99,13 +115,23 @@ const goBack = () => {
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <form @submit.prevent="submit" class="p-6 space-y-6">
-
                         <!-- Información de la Categoría -->
                         <div class="card bg-base-100 shadow-xl">
                             <div class="card-body">
                                 <h3 class="card-title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-6 w-6"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
                                     </svg>
                                     Información de la Categoría
                                 </h3>
@@ -128,7 +154,9 @@ const goBack = () => {
                                             required
                                         />
                                         <label v-if="form.errors.name" class="label">
-                                            <span class="label-text-alt text-error">{{ form.errors.name }}</span>
+                                            <span class="label-text-alt text-error">{{
+                                                form.errors.name
+                                            }}</span>
                                         </label>
                                     </div>
 
@@ -147,8 +175,13 @@ const goBack = () => {
                                             required
                                         />
                                         <label class="label">
-                                            <span class="label-text-alt">Este será parte de la URL</span>
-                                            <span v-if="form.errors.slug" class="label-text-alt text-error">
+                                            <span class="label-text-alt"
+                                                >Este será parte de la URL</span
+                                            >
+                                            <span
+                                                v-if="form.errors.slug"
+                                                class="label-text-alt text-error"
+                                            >
                                                 {{ form.errors.slug }}
                                             </span>
                                         </label>
@@ -157,7 +190,9 @@ const goBack = () => {
                                     <!-- Descripción -->
                                     <div class="form-control w-full">
                                         <label class="label">
-                                            <span class="label-text font-semibold">Descripción (Opcional)</span>
+                                            <span class="label-text font-semibold"
+                                                >Descripción (Opcional)</span
+                                            >
                                         </label>
                                         <textarea
                                             v-model="form.description"
@@ -166,7 +201,9 @@ const goBack = () => {
                                             placeholder="Breve descripción de la categoría"
                                         ></textarea>
                                         <label v-if="form.errors.description" class="label">
-                                            <span class="label-text-alt text-error">{{ form.errors.description }}</span>
+                                            <span class="label-text-alt text-error">{{
+                                                form.errors.description
+                                            }}</span>
                                         </label>
                                     </div>
 
@@ -174,7 +211,9 @@ const goBack = () => {
                                     <div class="form-control w-full">
                                         <label class="label">
                                             <span class="label-text font-semibold">Orden</span>
-                                            <span class="label-text-alt">Controla el orden de visualización</span>
+                                            <span class="label-text-alt"
+                                                >Controla el orden de visualización</span
+                                            >
                                         </label>
                                         <input
                                             v-model.number="form.order"
@@ -184,8 +223,13 @@ const goBack = () => {
                                             :class="{ 'input-error': form.errors.order }"
                                         />
                                         <label class="label">
-                                            <span class="label-text-alt">Menor número = mayor prioridad</span>
-                                            <span v-if="form.errors.order" class="label-text-alt text-error">
+                                            <span class="label-text-alt"
+                                                >Menor número = mayor prioridad</span
+                                            >
+                                            <span
+                                                v-if="form.errors.order"
+                                                class="label-text-alt text-error"
+                                            >
                                                 {{ form.errors.order }}
                                             </span>
                                         </label>
@@ -201,31 +245,57 @@ const goBack = () => {
                                     <button
                                         type="button"
                                         @click="deleteCategory"
-                                        class="btn btn-error gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        class="btn btn-error gap-2"
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            class="h-5 w-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                            />
                                         </svg>
                                         Eliminar Categoría
                                     </button>
 
                                     <div class="flex gap-3">
-                                        <button
-                                            type="button"
-                                            @click="goBack"
-                                            class="btn btn-ghost">
+                                        <button type="button" @click="goBack" class="btn btn-ghost">
                                             Cancelar
                                         </button>
                                         <button
                                             type="submit"
                                             :disabled="form.processing"
-                                            class="btn btn-primary gap-2">
+                                            class="btn btn-primary gap-2"
+                                        >
                                             <span v-if="!form.processing">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    class="h-5 w-5"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke="currentColor"
+                                                >
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"
+                                                    />
                                                 </svg>
                                             </span>
-                                            <span v-if="form.processing" class="loading loading-spinner"></span>
-                                            {{ form.processing ? 'Guardando...' : 'Guardar Cambios' }}
+                                            <span
+                                                v-if="form.processing"
+                                                class="loading loading-spinner"
+                                            ></span>
+                                            {{
+                                                form.processing ? 'Guardando...' : 'Guardar Cambios'
+                                            }}
                                         </button>
                                     </div>
                                 </div>
@@ -235,6 +305,5 @@ const goBack = () => {
                 </div>
             </div>
         </div>
-
     </AuthenticatedLayout>
 </template>

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 class LyricsBlockParser
@@ -22,8 +23,8 @@ class LyricsBlockParser
         }
 
         return collect($paragraphs)
-            ->map(fn($p) => trim(strip_tags($p)))
-            ->filter(fn($p) => !empty($p))
+            ->map(fn ($p) => trim(strip_tags($p)))
+            ->filter(fn ($p) => ! empty($p))
             ->values()
             ->map(function ($blockContent, $index) {
                 $cleanContent = preg_replace(
@@ -89,7 +90,7 @@ class LyricsBlockParser
         return match ($type) {
             'chorus' => 'Coro',
             'bridge' => 'Puente',
-            default => 'Estrofa ' . ($index + 1),
+            default => 'Estrofa '.($index + 1),
         };
     }
 }

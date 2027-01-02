@@ -18,8 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(IdTokenVerifier::class, fn () =>
-            IdTokenVerifier::createWithProjectId(config('services.firebase.project_id'))
+        $this->app->singleton(IdTokenVerifier::class, fn () => IdTokenVerifier::createWithProjectId(config('services.firebase.project_id'))
         );
     }
 

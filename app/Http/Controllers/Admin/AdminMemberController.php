@@ -26,7 +26,7 @@ class AdminMemberController extends Controller
 
         $data = $request->validate([
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:255|unique:members,email', 
+            'email' => 'required|email|max:255|unique:members,email',
         ]);
 
         $member = Member::create($data);
@@ -35,17 +35,17 @@ class AdminMemberController extends Controller
 
     }
 
-
     public function update(Request $request, Member $member)
     {
         $member->update($request->validate(['active' => 'required|boolean']));
+
         return back();
     }
 
     public function destroy(Member $member)
     {
         $member->delete();
-        return back()->with('success', "Integrante eliminado exitosamente");
-    }
 
+        return back()->with('success', 'Integrante eliminado exitosamente');
+    }
 }

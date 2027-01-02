@@ -5,10 +5,13 @@ import { useConfirm } from '@/Composables/useConfirm';
 const { state, answer } = useConfirm();
 const dialog = ref<HTMLDialogElement>();
 
-watch(() => state.open, (open) => {
-    if (open) dialog.value?.showModal();
-    else dialog.value?.close();
-});
+watch(
+    () => state.open,
+    (open) => {
+        if (open) dialog.value?.showModal();
+        else dialog.value?.close();
+    },
+);
 </script>
 
 <template>

@@ -6,7 +6,7 @@ const form = useForm({
     name: '',
     slug: '',
     description: '',
-    order: 0
+    order: 0,
 });
 
 // Generar slug automáticamente desde el nombre
@@ -37,8 +37,7 @@ const submit = () => {
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                     <i class="ri-folder-add-line"></i> Agregar Nueva Categoría
                 </h2>
-                <Link :href="route('admin.categories.index')"
-                      class="btn btn-ghost btn-sm gap-2">
+                <Link :href="route('admin.categories.index')" class="btn btn-ghost btn-sm gap-2">
                     <i class="ri-arrow-left-long-line text-lg"></i>
                     Volver
                 </Link>
@@ -49,13 +48,23 @@ const submit = () => {
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <form @submit.prevent="submit" class="p-6 space-y-6">
-
                         <!-- Información Básica -->
                         <div class="card bg-base-100 shadow-xl">
                             <div class="card-body">
                                 <h3 class="card-title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-6 w-6"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
                                     </svg>
                                     Información de la Categoría
                                 </h3>
@@ -78,7 +87,9 @@ const submit = () => {
                                             required
                                         />
                                         <label v-if="form.errors.name" class="label">
-                                            <span class="label-text-alt text-error">{{ form.errors.name }}</span>
+                                            <span class="label-text-alt text-error">{{
+                                                form.errors.name
+                                            }}</span>
                                         </label>
                                     </div>
 
@@ -86,7 +97,9 @@ const submit = () => {
                                     <div class="form-control w-full">
                                         <label class="label">
                                             <span class="label-text font-semibold">Slug *</span>
-                                            <span class="label-text-alt">URL amigable (se genera automáticamente)</span>
+                                            <span class="label-text-alt"
+                                                >URL amigable (se genera automáticamente)</span
+                                            >
                                         </label>
                                         <input
                                             v-model="form.slug"
@@ -97,8 +110,13 @@ const submit = () => {
                                             required
                                         />
                                         <label class="label">
-                                            <span class="label-text-alt">Este será parte de la URL</span>
-                                            <span v-if="form.errors.slug" class="label-text-alt text-error">
+                                            <span class="label-text-alt"
+                                                >Este será parte de la URL</span
+                                            >
+                                            <span
+                                                v-if="form.errors.slug"
+                                                class="label-text-alt text-error"
+                                            >
                                                 {{ form.errors.slug }}
                                             </span>
                                         </label>
@@ -107,7 +125,9 @@ const submit = () => {
                                     <!-- Descripción -->
                                     <div class="form-control w-full">
                                         <label class="label">
-                                            <span class="label-text font-semibold">Descripción (Opcional)</span>
+                                            <span class="label-text font-semibold"
+                                                >Descripción (Opcional)</span
+                                            >
                                         </label>
                                         <textarea
                                             v-model="form.description"
@@ -116,7 +136,9 @@ const submit = () => {
                                             placeholder="Breve descripción de la categoría"
                                         ></textarea>
                                         <label v-if="form.errors.description" class="label">
-                                            <span class="label-text-alt text-error">{{ form.errors.description }}</span>
+                                            <span class="label-text-alt text-error">{{
+                                                form.errors.description
+                                            }}</span>
                                         </label>
                                     </div>
 
@@ -124,7 +146,9 @@ const submit = () => {
                                     <div class="form-control w-full">
                                         <label class="label">
                                             <span class="label-text font-semibold">Orden</span>
-                                            <span class="label-text-alt">Controla el orden de visualización</span>
+                                            <span class="label-text-alt"
+                                                >Controla el orden de visualización</span
+                                            >
                                         </label>
                                         <input
                                             v-model.number="form.order"
@@ -134,8 +158,13 @@ const submit = () => {
                                             :class="{ 'input-error': form.errors.order }"
                                         />
                                         <label class="label">
-                                            <span class="label-text-alt">Menor número = mayor prioridad</span>
-                                            <span v-if="form.errors.order" class="label-text-alt text-error">
+                                            <span class="label-text-alt"
+                                                >Menor número = mayor prioridad</span
+                                            >
+                                            <span
+                                                v-if="form.errors.order"
+                                                class="label-text-alt text-error"
+                                            >
                                                 {{ form.errors.order }}
                                             </span>
                                         </label>
@@ -150,19 +179,35 @@ const submit = () => {
                                 <div class="flex justify-end gap-3">
                                     <Link
                                         :href="route('admin.categories.index')"
-                                        class="btn btn-error">
+                                        class="btn btn-error"
+                                    >
                                         Cancelar
                                     </Link>
                                     <button
                                         type="submit"
                                         :disabled="form.processing"
-                                        class="btn btn-primary gap-2">
+                                        class="btn btn-primary gap-2"
+                                    >
                                         <span v-if="!form.processing">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                class="h-5 w-5"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"
+                                                />
                                             </svg>
                                         </span>
-                                        <span v-if="form.processing" class="loading loading-spinner"></span>
+                                        <span
+                                            v-if="form.processing"
+                                            class="loading loading-spinner"
+                                        ></span>
                                         {{ form.processing ? 'Guardando...' : 'Guardar Categoría' }}
                                     </button>
                                 </div>
@@ -172,6 +217,5 @@ const submit = () => {
                 </div>
             </div>
         </div>
-
     </AuthenticatedLayout>
 </template>

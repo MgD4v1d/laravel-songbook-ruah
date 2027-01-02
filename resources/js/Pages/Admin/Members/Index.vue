@@ -30,7 +30,14 @@ const toggleActive = (member) => {
 };
 
 const deleteMember = async (member) => {
-    if (await confirm({ title: `¿Eliminar a ${member.name}?`, message: 'Si solo dejó el coro, mejor desactívalo.', confirmText: 'Eliminar', danger: true })) {
+    if (
+        await confirm({
+            title: `¿Eliminar a ${member.name}?`,
+            message: 'Si solo dejó el coro, mejor desactívalo.',
+            confirmText: 'Eliminar',
+            danger: true,
+        })
+    ) {
         router.delete(route('admin.members.destroy', member.id), { preserveScroll: true });
     }
 };
@@ -47,8 +54,8 @@ const deleteMember = async (member) => {
                 </h2>
                 <p class="text-sm text-gray-600 mt-1">
                     {{ members.length }} {{ members.length === 1 ? 'miembro' : 'miembros' }} ·
-                    {{ activeCount }} {{ activeCount === 1 ? 'activo' : 'activos' }} ·
-                    solo los activos pueden ver el rol en la app
+                    {{ activeCount }} {{ activeCount === 1 ? 'activo' : 'activos' }} · solo los
+                    activos pueden ver el rol en la app
                 </p>
             </div>
         </template>
@@ -71,7 +78,9 @@ const deleteMember = async (member) => {
                                     class="input input-bordered w-full"
                                     :class="{ 'input-error': form.errors.name }"
                                 />
-                                <p v-if="form.errors.name" class="text-error text-xs mt-1">{{ form.errors.name }}</p>
+                                <p v-if="form.errors.name" class="text-error text-xs mt-1">
+                                    {{ form.errors.name }}
+                                </p>
                             </div>
                             <div class="md:col-span-2">
                                 <input
@@ -81,10 +90,19 @@ const deleteMember = async (member) => {
                                     class="input input-bordered w-full"
                                     :class="{ 'input-error': form.errors.email }"
                                 />
-                                <p v-if="form.errors.email" class="text-error text-xs mt-1">{{ form.errors.email }}</p>
+                                <p v-if="form.errors.email" class="text-error text-xs mt-1">
+                                    {{ form.errors.email }}
+                                </p>
                             </div>
-                            <button type="submit" class="btn btn-primary gap-2" :disabled="form.processing">
-                                <span v-if="form.processing" class="loading loading-spinner loading-sm"></span>
+                            <button
+                                type="submit"
+                                class="btn btn-primary gap-2"
+                                :disabled="form.processing"
+                            >
+                                <span
+                                    v-if="form.processing"
+                                    class="loading loading-spinner loading-sm"
+                                ></span>
                                 <i v-else class="ri-user-add-line text-lg"></i>
                                 Agregar
                             </button>
@@ -110,7 +128,11 @@ const deleteMember = async (member) => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="member in members" :key="member.id" :class="{ 'opacity-50': !member.active }">
+                                    <tr
+                                        v-for="member in members"
+                                        :key="member.id"
+                                        :class="{ 'opacity-50': !member.active }"
+                                    >
                                         <td class="font-semibold">{{ member.name }}</td>
                                         <td>{{ member.email }}</td>
                                         <td>
@@ -123,7 +145,10 @@ const deleteMember = async (member) => {
                                             />
                                         </td>
                                         <td class="text-right">
-                                            <button class="btn btn-error btn-xs gap-1" @click="deleteMember(member)">
+                                            <button
+                                                class="btn btn-error btn-xs gap-1"
+                                                @click="deleteMember(member)"
+                                            >
                                                 <i class="ri-delete-bin-line text-base"></i>
                                                 Eliminar
                                             </button>

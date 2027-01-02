@@ -21,7 +21,8 @@ class RosterAccessTest extends TestCase
         config(['app.api_key' => 'test-key']);
 
         // Verificador falso: el "token" es el propio email; "invalido" simula un token vencido o falsificado
-        $this->app->instance(IdTokenVerifier::class, new IdTokenVerifier(new class implements Handler {
+        $this->app->instance(IdTokenVerifier::class, new IdTokenVerifier(new class implements Handler
+        {
             public function handle(VerifyIdToken $action): Token
             {
                 if ($action->token() === 'invalido') {

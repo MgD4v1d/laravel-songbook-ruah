@@ -19,9 +19,8 @@ const submit = () => form.post(route('admin.rosters.store'));
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                     <i class="ri-disc-line"></i> Subir Rol
                 </h2>
-                <Link :href="route('admin.rosters.index')"
-                      class="btn btn-ghost btn-sm gap-2">
-                      <i class="ri-arrow-left-long-line text-lg"></i>
+                <Link :href="route('admin.rosters.index')" class="btn btn-ghost btn-sm gap-2">
+                    <i class="ri-arrow-left-long-line text-lg"></i>
                     Volver
                 </Link>
             </div>
@@ -33,8 +32,9 @@ const submit = () => form.post(route('admin.rosters.store'));
                         <div>
                             <h3 class="text-lg font-semibold text-gray-800">Rol del mes</h3>
                             <p class="text-sm text-gray-500 mt-1">
-                                Sube el PDF o la foto del rol que manda la parroquia. Se leerá automáticamente
-                                y después podrás revisarlo y corregirlo antes de publicarlo en la app.
+                                Sube el PDF o la foto del rol que manda la parroquia. Se leerá
+                                automáticamente y después podrás revisarlo y corregirlo antes de
+                                publicarlo en la app.
                             </p>
                         </div>
 
@@ -59,7 +59,10 @@ const submit = () => form.post(route('admin.rosters.store'));
 
                         <div v-if="form.processing" class="alert alert-info">
                             <span class="loading loading-spinner loading-md"></span>
-                            <span>Leyendo el rol… puede tardar hasta un minuto. No cierres esta página.</span>
+                            <span
+                                >Leyendo el rol… puede tardar hasta un minuto. No cierres esta
+                                página.</span
+                            >
                         </div>
 
                         <div class="flex justify-end gap-2">
@@ -71,7 +74,10 @@ const submit = () => form.post(route('admin.rosters.store'));
                                 class="btn btn-primary gap-2"
                                 :disabled="form.processing || !form.file"
                             >
-                                <span v-if="form.processing" class="loading loading-spinner loading-sm"></span>
+                                <span
+                                    v-if="form.processing"
+                                    class="loading loading-spinner loading-sm"
+                                ></span>
                                 <i v-else class="ri-upload-2-line text-lg"></i>
                                 {{ form.processing ? 'Leyendo…' : 'Subir y leer' }}
                             </button>

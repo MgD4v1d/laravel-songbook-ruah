@@ -24,7 +24,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['title', 'artist']);
-            
+
             // SQLite (tests) no soporta índices fulltext
             if (DB::getDriverName() !== 'sqlite') {
                 $table->fullText(['title', 'artist', 'lyrics']);

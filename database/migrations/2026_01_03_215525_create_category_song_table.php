@@ -18,8 +18,6 @@ return new class extends Migration
             $table->integer('order')->default(0);
             $table->timestamps();
 
-
-
             $table->unique(['category_id', 'song_id']);
             $table->index('category_id');
             $table->index('song_id');

@@ -19,7 +19,6 @@ class AuthController extends Controller
             'password.required' => 'La contraseña es obligatoria.',
         ]);
 
-
         if (! $token = auth('api')->attempt($credentials)) {
 
             return response()->json([
@@ -31,10 +30,10 @@ class AuthController extends Controller
         if (! auth('api')->user()->is_admin) {
 
             auth('api')->logout();   // invalida el token que se acaba de generar
-            
+
             return response()->json([
                 'success' => false,
-                'message' => 'No autorizado.'
+                'message' => 'No autorizado.',
             ], 403);
         }
 

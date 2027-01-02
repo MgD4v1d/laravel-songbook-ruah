@@ -4,17 +4,16 @@ namespace App\Enums;
 
 enum LiturgicalSeason: string
 {
-    case Adviento  = 'adviento';
-    case Navidad   = 'navidad';
-    case Cuaresma  = 'cuaresma';
-    case Pascua    = 'pascua';
+    case Adviento = 'adviento';
+    case Navidad = 'navidad';
+    case Cuaresma = 'cuaresma';
+    case Pascua = 'pascua';
     case Ordinario = 'ordinario';
-    case General   = 'general';
-
+    case General = 'general';
 
     public function label(): string
     {
-        return match ($this){
+        return match ($this) {
             self::Adviento => 'Adviento',
             self::Navidad => 'Navidad',
             self::Cuaresma => 'Cuaresma',
@@ -26,7 +25,7 @@ enum LiturgicalSeason: string
 
     public function color(): string
     {
-        return match ($this){
+        return match ($this) {
             self::Adviento => '#6A4C93',
             self::Navidad => '#C9A227',
             self::Cuaresma => '#4A235A',
@@ -44,5 +43,4 @@ enum LiturgicalSeason: string
             'color' => $s->color(),
         ], self::cases());
     }
-
 }

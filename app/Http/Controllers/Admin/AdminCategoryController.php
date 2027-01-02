@@ -17,13 +17,13 @@ class AdminCategoryController extends Controller
 
         $categories = Category::query()
             ->withCount('songs')
-            ->when($search, function($query, $search) {
+            ->when($search, function ($query, $search) {
                 $query->where('name', 'like', "%{$search}%")
-                      ->orWhere('slug', 'like', "%{$search}%");
+                    ->orWhere('slug', 'like', "%{$search}%");
             })
-            ->when($filter === 'recent', function($query){
+            ->when($filter === 'recent', function ($query) {
                 $query->orderBy('created_at', 'desc');
-            }, function($query){
+            }, function ($query) {
                 $query->ordered();
             })
             ->paginate(10)
@@ -33,8 +33,8 @@ class AdminCategoryController extends Controller
             'categories' => $categories,
             'filters' => [
                 'search' => $search,
-                'filter' => $filter
-            ]
+                'filter' => $filter,
+            ],
         ]);
     }
 
@@ -55,7 +55,7 @@ class AdminCategoryController extends Controller
             'name.min' => 'El nombre debe tener al menos 2 caracteres',
             'slug.required' => 'El slug es obligatorio',
             'slug.unique' => 'Este slug ya está en uso',
-            'order.min' => 'El orden debe ser un número positivo'
+            'order.min' => 'El orden debe ser un número positivo',
         ]);
 
         $category = Category::create($validated);
@@ -69,7 +69,7 @@ class AdminCategoryController extends Controller
         $category->loadCount('songs');
 
         return Inertia::render('Admin/Categories/Edit', [
-            'category' => $category
+            'category' => $category,
         ]);
     }
 
@@ -77,7 +77,7 @@ class AdminCategoryController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|min:2|max:255',
-            'slug' => 'required|string|max:255|unique:categories,slug,' . $category->id,
+            'slug' => 'required|string|max:255|unique:categories,slug,'.$category->id,
             'description' => 'nullable|string|max:500',
             'order' => 'nullable|integer|min:0',
         ], [
@@ -85,7 +85,7 @@ class AdminCategoryController extends Controller
             'name.min' => 'El nombre debe tener al menos 2 caracteres',
             'slug.required' => 'El slug es obligatorio',
             'slug.unique' => 'Este slug ya está en uso',
-            'order.min' => 'El orden debe ser un número positivo'
+            'order.min' => 'El orden debe ser un número positivo',
         ]);
 
         $category->update($validated);
